@@ -1,0 +1,230 @@
+# Current best scores, one row per measure. Read docs/kb/benchmarks.md for how to use and update it.
+#
+# better:   higher | lower | pass (a check that must keep passing)
+# current:  the best measured value, or null when there is no baseline yet
+# robot:    the robot or data the row is measured on: hsr, sim, or data (recorded data, no robot)
+# A row changes only in a pull request that carries the command and its output.
+
+benchmarks:
+  # --- tasks ---------------------------------------------------------------------------------
+  - lane: tasks
+    measure: GPSR command understanding (commands from the rulebook's command generator, text in, plan out)
+    robot: data
+    current: null
+    unit: "% of plans correct"
+    better: higher
+    limit: never lower than the current best
+    command: make bench-gpsr
+    measured: null
+    commit: null
+    source: none
+  - lane: tasks
+    measure: Plans that name a skill or argument the robot does not have
+    robot: data
+    current: null
+    unit: "%"
+    better: lower
+    limit: "0 % reach execution"
+    command: make bench-gpsr
+    measured: null
+    commit: null
+    source: none
+  - lane: tasks
+    measure: Task dry run, every RoboCup test start to finish
+    robot: sim
+    current: null
+    unit: of 5 tests finish
+    better: pass
+    limit: every test finishes without a crash
+    command: make bench-tasks-sim
+    measured: null
+    commit: null
+    source: none
+
+  # --- perception ----------------------------------------------------------------------------
+  - lane: perception
+    measure: Object detection on the recorded competition object set (mAP at IoU 0.5)
+    robot: data
+    current: null
+    unit: mAP
+    better: higher
+    limit: never lower than the current best
+    command: make bench-detection
+    measured: null
+    commit: null
+    source: none
+  - lane: perception
+    measure: Detection latency per frame on the robot's compute
+    robot: hsr
+    current: null
+    unit: ms
+    better: lower
+    limit: none yet
+    command: make bench-detection-latency
+    measured: null
+    commit: null
+    source: none
+  - lane: perception
+    measure: Person re-identification across a 10-person recorded set
+    robot: data
+    current: null
+    unit: "% correct"
+    better: higher
+    limit: none yet
+    command: make bench-reid
+    measured: null
+    commit: null
+    source: none
+
+  # --- manipulation --------------------------------------------------------------------------
+  - lane: manipulation
+    measure: Grasp success, 20 trials on the lab object set, table height
+    robot: hsr
+    current: null
+    unit: of 20
+    better: higher
+    limit: never lower than the current best
+    command: ./tools/bench grasp --trials 20
+    measured: null
+    commit: null
+    source: none
+  - lane: manipulation
+    measure: Place success on a shelf, 20 trials
+    robot: hsr
+    current: null
+    unit: of 20
+    better: higher
+    limit: never lower than the current best
+    command: ./tools/bench place --trials 20
+    measured: null
+    commit: null
+    source: none
+  - lane: manipulation
+    measure: Pick-and-place cycle time, table to shelf
+    robot: hsr
+    current: null
+    unit: s
+    better: lower
+    limit: none yet
+    command: ./tools/bench pick-place --trials 10
+    measured: null
+    commit: null
+    source: none
+
+  # --- navigation ----------------------------------------------------------------------------
+  - lane: navigation
+    measure: Named-goal success, 20 goals in the lab arena
+    robot: hsr
+    current: null
+    unit: of 20
+    better: higher
+    limit: never lower than the current best
+    command: ./tools/bench nav-goals --trials 20
+    measured: null
+    commit: null
+    source: none
+  - lane: navigation
+    measure: Named-goal success in simulation
+    robot: sim
+    current: null
+    unit: of 20
+    better: pass
+    limit: 20 of 20
+    command: make bench-nav-sim
+    measured: null
+    commit: null
+    source: none
+  - lane: navigation
+    measure: Person following, 15 m with one turn, operator not lost
+    robot: hsr
+    current: null
+    unit: of 10
+    better: higher
+    limit: none yet
+    command: ./tools/bench follow --trials 10
+    measured: null
+    commit: null
+    source: none
+
+  # --- hri -----------------------------------------------------------------------------------
+  - lane: hri
+    measure: Speech recognition word error rate on the recorded command set
+    robot: data
+    current: null
+    unit: "% WER"
+    better: lower
+    limit: never higher than the current best
+    command: make bench-speech
+    measured: null
+    commit: null
+    source: none
+  - lane: hri
+    measure: Spoken name recognition (arbitrary English first names, recorded)
+    robot: data
+    current: null
+    unit: "% correct"
+    better: higher
+    limit: none yet
+    command: make bench-names
+    measured: null
+    commit: null
+    source: none
+  - lane: hri
+    measure: Time from end of speech to the robot's first word
+    robot: hsr
+    current: null
+    unit: s
+    better: lower
+    limit: none yet
+    command: ./tools/bench dialogue-latency
+    measured: null
+    commit: null
+    source: none
+
+  # --- robot profiles ------------------------------------------------------------------------
+  - lane: robot-profiles
+    measure: Conformance test, every declared interface
+    robot: hsr
+    current: null
+    unit: interfaces pass
+    better: pass
+    limit: every declared interface passes
+    command: ./tools/conformance
+    measured: null
+    commit: null
+    source: none
+  - lane: robot-profiles
+    measure: Conformance test, ROS 1 and ROS 2
+    robot: sim
+    current: null
+    unit: interfaces pass
+    better: pass
+    limit: every declared interface passes on both
+    command: make conformance-sim
+    measured: null
+    commit: null
+    source: none
+
+  # --- tooling -------------------------------------------------------------------------------
+  - lane: tooling
+    measure: Core unit tests with no ROS installed
+    robot: data
+    current: null
+    unit: pass
+    better: pass
+    limit: every test passes
+    command: pytest core
+    measured: null
+    commit: null
+    source: none
+  - lane: tooling
+    measure: Fresh install to a passing doctor check, simulation profile
+    robot: sim
+    current: null
+    unit: min
+    better: lower
+    limit: none yet
+    command: time ./tools/install.sh --robot sim --ros ros2 && ./tools/doctor
+    measured: null
+    commit: null
+    source: none

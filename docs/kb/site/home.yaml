@@ -1,0 +1,121 @@
+# The knowledge base site's home page and page list. Edit here, merge to main.
+# Pages are Markdown files in docs/kb. status kinds: ready, measured, planned, wait, legal.
+pages:
+- {id: start, title: Start here, file: README.md, section: Start}
+- {id: architecture, title: Architecture, file: architecture.md, section: Start}
+- {id: install, title: Install, file: install.md, section: Start}
+- {id: how-we-work, title: How we work, file: how-we-work.md, section: Workflow}
+- {id: evaluating, title: Evaluating changes, file: evaluating-changes.md, section: Workflow}
+- {id: benchmarks, title: Benchmarks, file: benchmarks.md, section: Workflow}
+- {id: agents, title: Coding agents, file: agents.md, section: Workflow}
+- {id: team-perception, title: Perception, file: teams/perception.md, section: Teams}
+- {id: team-manipulation, title: Manipulation, file: teams/manipulation.md, section: Teams}
+- {id: team-navigation, title: Navigation, file: teams/navigation.md, section: Teams}
+- {id: team-hri, title: HRI, file: teams/hri.md, section: Teams}
+- {id: team-task, title: Task, file: teams/task.md, section: Teams}
+- {id: team-infra, title: Infra, file: teams/infra.md, section: Teams}
+- {id: robots, title: Supported robots, file: robots/README.md, section: Robots}
+- {id: robot-hsr, title: Toyota HSR, file: robots/hsr.md, section: Robots}
+- {id: robot-sim, title: Simulation, file: robots/sim.md, section: Robots}
+- {id: robot-add, title: Add your robot, file: robots/add-your-robot.md, section: Robots}
+- {id: glossary, title: Glossary, file: glossary.md, section: Reference}
+
+teams:
+- id: team-perception
+  name: Perception
+  mission: Objects, surfaces and people from camera and depth data.
+  lanes: [perception]
+  measure: detection mAP on the recorded object set
+- id: team-manipulation
+  name: Manipulation
+  mission: Pick, place, hand over, pour, open doors and drawers.
+  lanes: [manipulation]
+  measure: grasp success out of 20
+- id: team-navigation
+  name: Navigation
+  mission: Go to places, pass doors, follow and guide people.
+  lanes: [navigation]
+  measure: named-goal success out of 20
+- id: team-hri
+  name: HRI
+  mission: Speech, dialogue and recognising people.
+  lanes: [hri]
+  measure: word error rate on recorded commands
+- id: team-task
+  name: Task
+  mission: Behaviour trees, command planning and the RoboCup tests.
+  lanes: [tasks]
+  measure: GPSR commands understood
+- id: team-infra
+  name: Infra
+  mission: Interfaces, ROS 1 and ROS 2 transports, robot profiles, install and CI.
+  lanes: [interfaces, transport, robot-profiles, tooling]
+  measure: conformance on every robot
+
+status:
+- what: Toyota HSR on ROS 1
+  label: Runs today
+  kind: ready
+  note: Competition code on the german_open_2026 branch
+- what: Task state machines
+  label: Runs today
+  kind: ready
+  note: YAML-defined SMACH machines in hsr_task_sm; to be replaced by behaviour trees
+- what: Local speech and dialogue
+  label: Runs today
+  kind: ready
+  note: Whisper and a local language model on a second machine
+- what: Robot-independent core
+  label: Planned
+  kind: planned
+  note: Skills against interfaces, no ROS and no robot imports
+- what: ROS 1 and ROS 2 transports
+  label: Planned
+  kind: planned
+  note: Chosen at install time; ROS 2 proven in simulation first
+- what: Install, doctor, conformance
+  label: Planned
+  kind: planned
+  note: One script per robot, then a check and a proof
+- what: Behaviour trees and plan-then-execute GPSR
+  label: Planned
+  kind: planned
+  note: Explicit recovery; a validated plan before the robot moves
+- what: Benchmark baselines
+  label: Needs data
+  kind: wait
+  note: No row has been measured yet; the first run sets each baseline
+- what: Clean main branch
+  label: Needs clean-up
+  kind: wait
+  note: Large files, recorded data and copied files to remove from git first
+
+workflow:
+- {name: Branch, tag: <lane>/<topic>, note: Short-lived branch in one lane.}
+- {name: Lab, tag: lab/<lane>-<method>, note: Experiments; never merged directly.}
+- {name: Prove, tag: make lane-test, note: Lane tests and benchmark rows.}
+- {name: Review, tag: PR → CI → owner, note: Checks green; owner approves.}
+- {name: Main, tag: main, note: Single integration branch.}
+- {name: Sim, tag: --robot sim, note: Conformance and task dry run.}
+- {name: Robot, tag: lab arena, note: Checked on the robot.}
+
+quick_links:
+- {title: Start here, note: 'What we build, the teams and your first week.', page: start}
+- {title: Architecture, note: 'Core, transport and robot profile.', page: architecture}
+- {title: Install, note: 'Pick a robot and a ROS version, then check.', page: install}
+- {title: Add your robot, note: Write a profile; leave the core alone., page: robot-add}
+
+# Modules: one group per lane, opening with its lane card.
+features:
+- {id: m-interfaces, title: Interfaces, card: docs/lanes/interfaces.md, pages: []}
+- {id: m-perception, title: Perception, card: docs/lanes/perception.md, pages: []}
+- {id: m-manipulation, title: Manipulation, card: docs/lanes/manipulation.md, pages: []}
+- {id: m-navigation, title: Navigation, card: docs/lanes/navigation.md, pages: []}
+- {id: m-hri, title: HRI, card: docs/lanes/hri.md, pages: []}
+- {id: m-tasks, title: Tasks, card: docs/lanes/tasks.md, pages: []}
+- {id: m-transport, title: Transport, card: docs/lanes/transport.md, pages: []}
+- {id: m-robot-profiles, title: Robot profiles, card: docs/lanes/robot-profiles.md, pages: []}
+- {id: m-tooling, title: Tooling, card: docs/lanes/tooling.md, pages: []}
+
+guides:
+- {id: g-lanes, title: Lanes, path: docs/lanes/README.md}

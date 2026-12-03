@@ -1,0 +1,61 @@
+# The lanes: which module owns every file. Read docs/lanes/README.md first.
+#
+# `paths` are files that exist now; the docs site shows them as code tags and its build fails when
+# one is missing. `planned` is the target layout, listed here until the files exist; move an entry
+# to `paths` in the pull request that creates it.
+
+lanes:
+  interfaces:
+    summary: robot interfaces, data types and capability names
+    card: docs/lanes/interfaces.md
+    owners: []
+    paths: [docs/lanes/interfaces.md]
+    planned: [core/interfaces/**, core/types.py, core/capabilities.py]
+  perception:
+    summary: objects, surfaces and people
+    card: docs/lanes/perception.md
+    owners: []
+    paths: [docs/lanes/perception.md]
+    planned: [core/perception/**, benchmarks/perception/**]
+  manipulation:
+    summary: pick, place, hand over, pour, open
+    card: docs/lanes/manipulation.md
+    owners: []
+    paths: [docs/lanes/manipulation.md]
+    planned: [core/manipulation/**, benchmarks/manipulation/**]
+  navigation:
+    summary: go to, doors, follow, guide
+    card: docs/lanes/navigation.md
+    owners: []
+    paths: [docs/lanes/navigation.md]
+    planned: [core/navigation/**, benchmarks/navigation/**]
+  hri:
+    summary: speech, dialogue and people
+    card: docs/lanes/hri.md
+    owners: []
+    paths: [docs/lanes/hri.md]
+    planned: [core/hri/**, benchmarks/hri/**]
+  tasks:
+    summary: behaviour trees, the command planner and the RoboCup tests
+    card: docs/lanes/tasks.md
+    owners: []
+    paths: [docs/lanes/tasks.md]
+    planned: [core/tasks/**, core/planner/**, core/skills/registry.py, benchmarks/tasks/**]
+  transport:
+    summary: the ROS 1 and ROS 2 packages that expose the core
+    card: docs/lanes/transport.md
+    owners: []
+    paths: [docs/lanes/transport.md]
+    planned: [transport/ros1/**, transport/ros2/**, transport/common/**]
+  robot-profiles:
+    summary: the profile format, the template and the simulation profile
+    card: docs/lanes/robot-profiles.md
+    owners: []
+    paths: [docs/lanes/robot-profiles.md]
+    planned: [robots/_template/**, robots/sim/**, robots/schema.yaml]
+  tooling:
+    summary: install, doctor, conformance, benchmarks, CI and the docs site
+    card: docs/lanes/tooling.md
+    owners: []
+    paths: [docs/lanes/tooling.md]
+    planned: [scripts/build_kb_site.py, docs/kb/site/**, lanes.yaml, tools/**, Makefile, .github/**, AGENTS.md, docs/llms.txt]

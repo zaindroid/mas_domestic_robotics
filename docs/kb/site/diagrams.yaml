@@ -1,0 +1,209 @@
+# Interactive diagrams on the docs site. A page shows one by putting the line
+#   <!-- diagram: <name> -->
+# directly above a fenced code block; the site replaces that block with the diagram, GitHub keeps
+# showing the block. The build checks every page id and every code path below.
+#
+# zones:  the columns, left to right.       nodes: col and row are grid cells (from 0).
+# steps:  played in order; each edge is [from, to, label], optionally with a 4th value, a port
+#         offset in pixels, to draw a request and its reply as two parallel lines.
+# Edges between nodes in different rows and columns must join neighbouring columns.
+
+architecture:
+  title: How the layers connect
+  zones: [Robot, Transport, Core abilities, Core skills and tasks]
+  nodes:
+  - id: drivers
+    title: Robot drivers
+    sub: vendor packages
+    col: 0
+    row: 0
+    about: The robot's own software, base controller, arm controller, cameras, laser, sound. Not part of this repository.
+    pages: [robots, robot-hsr]
+  - id: profile
+    title: Robot profile
+    sub: robot.yaml + adapters
+    col: 0
+    row: 1
+    about: Describes one robot, its capabilities, frames, topics and named poses, and holds the adapters that only this robot needs.
+    pages: [m-robot-profiles, robot-add]
+  - id: models
+    title: Model server
+    sub: speech, language, vision
+    col: 0
+    row: 3
+    about: Speech and language models, on the robot or on a second machine. The profile's compute section says where.
+    pages: [install, m-hri]
+  - id: adapters
+    title: Adapters
+    sub: ROS 1 or ROS 2
+    col: 1
+    row: 0
+    about: Implement the core interfaces on top of topics and actions. Generic ones cover standard drivers; a profile adds the rest.
+    pages: [m-transport]
+  - id: interfaces
+    title: Interfaces
+    sub: Base, Arm, Camera, ...
+    col: 1
+    row: 1
+    about: The only way the core reaches the robot. Each interface is one capability; a robot implements the ones it has.
+    pages: [m-interfaces, architecture]
+  - id: perception
+    title: Perception
+    sub: objects, surfaces, people
+    col: 2
+    row: 0
+    about: One shared service for detections, surfaces and person tracks.
+    pages: [m-perception, team-perception]
+  - id: navigation
+    title: Navigation
+    sub: go to, follow, guide
+    col: 2
+    row: 1
+    about: Named places, doors, following and guiding, on top of the robot's own planner.
+    pages: [m-navigation, team-navigation]
+  - id: manipulation
+    title: Manipulation
+    sub: pick, place, open
+    col: 2
+    row: 2
+    about: Grasp planning and arm skills, with a reason for every failure.
+    pages: [m-manipulation, team-manipulation]
+  - id: hri
+    title: HRI
+    sub: listen, say, ask
+    col: 2
+    row: 3
+    about: Speech in and out, dialogue, and people memory for one run.
+    pages: [m-hri, team-hri]
+  - id: skills
+    title: Skill registry
+    sub: name, arguments, needs
+    col: 3
+    row: 1
+    about: Every skill with its arguments and the capabilities it needs. Tasks and the planner can only use what is registered here.
+    pages: [m-tasks]
+  - id: tasks
+    title: Tasks
+    sub: behaviour trees
+    col: 3
+    row: 2
+    about: One tree per RoboCup test, with a recovery branch for every skill.
+    pages: [m-tasks, team-task]
+  - id: planner
+    title: Planner
+    sub: plan, then validate
+    col: 3
+    row: 3
+    about: Turns a spoken command into a list of skills, and checks it before the robot moves.
+    pages: [m-tasks]
+  steps:
+  - title: The robot comes up
+    text: The install script built one transport. Its adapters read the robot profile and wrap the robot's drivers as core interfaces. The doctor check confirms each one is alive.
+    edges:
+    - [drivers, adapters, topics and actions]
+    - [profile, adapters, robot.yaml]
+    - [adapters, interfaces, implements]
+  - title: Abilities use the interfaces
+    text: Perception, navigation, manipulation and HRI reach the robot only through the interfaces, so the same code runs on any robot that has the capability.
+    edges:
+    - [interfaces, perception, images and depth]
+    - [interfaces, navigation, base]
+    - [interfaces, manipulation, arm and gripper]
+    - [interfaces, hri, microphone and speaker]
+    - [models, hri, speech and language]
+  - title: Abilities become skills
+    text: Each ability registers its skills with their arguments and the capabilities they need. A skill whose capability is missing on this robot is marked unavailable.
+    edges:
+    - [perception, skills, detect and find]
+    - [navigation, skills, go to and follow]
+    - [manipulation, skills, pick and place]
+  - title: A task runs
+    text: A behaviour tree ticks skills from the registry. For a spoken command, the planner writes a plan, validates it against the registry, and hands it to the tree.
+    edges:
+    - [hri, planner, command as text]
+    - [planner, tasks, validated plan]
+    - [tasks, skills, tick]
+
+gpsr:
+  title: A spoken command, from words to motion
+  zones: [Person, HRI, Task, Skills]
+  nodes:
+  - id: operator
+    title: Operator
+    sub: gives a command
+    col: 0
+    row: 0
+    about: A person in the arena. In GPSR the command is reworded each time, so the robot cannot rely on fixed sentences.
+    pages: [team-task]
+  - id: listen
+    title: listen
+    sub: speech to text
+    col: 1
+    row: 0
+    about: Records until the person stops and returns the text with a confidence.
+    pages: [m-hri]
+  - id: confirm
+    title: confirm
+    sub: repeat back
+    col: 1
+    row: 1
+    about: The robot says what it understood. The person can correct it before anything moves.
+    pages: [m-hri]
+  - id: say
+    title: say
+    sub: report
+    col: 1
+    row: 2
+    about: The robot reports the result, or says what it cannot do and why.
+    pages: [m-hri]
+  - id: plan
+    title: plan
+    sub: language model
+    col: 2
+    row: 0
+    about: Asks the model for an ordered list of skills with arguments, restricted to the skill registry.
+    pages: [m-tasks]
+  - id: validate
+    title: validate
+    sub: deterministic check
+    col: 2
+    row: 1
+    about: Every step is a registered skill, every argument a known place, object or person, every capability present. An invalid plan is never executed.
+    pages: [m-tasks]
+  - id: tree
+    title: execute
+    sub: behaviour tree
+    col: 2
+    row: 2
+    about: Runs the steps in order. Each step has a recovery branch; a failed skill is never counted as a success.
+    pages: [m-tasks]
+  - id: skills
+    title: Skills
+    sub: go to, find, pick, ...
+    col: 3
+    row: 2
+    about: The same skills every other task uses.
+    pages: [m-navigation, m-perception, m-manipulation]
+  steps:
+  - title: Hear and confirm
+    text: The robot listens, then repeats the command. A correction replaces the text.
+    edges:
+    - [operator, listen, speaks]
+    - [listen, confirm, text]
+    - [confirm, operator, '"Did you say ...?"']
+  - title: Plan
+    text: The model proposes steps. No model call happens after this point.
+    edges:
+    - [listen, plan, confirmed text]
+    - [plan, validate, list of steps]
+  - title: Validate and execute
+    text: Only a plan that passes the check reaches the tree, which runs it skill by skill.
+    edges:
+    - [validate, tree, valid plan]
+    - [tree, skills, tick, -9]
+    - [skills, tree, result or reason, 9]
+  - title: Report
+    text: The robot returns to the operator and reports.
+    edges:
+    - [tree, say, outcome]
+    - [say, operator, spoken report]
