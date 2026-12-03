@@ -105,6 +105,18 @@ quick_links:
 - {title: Install, note: 'Pick a robot and a ROS version, then check.', page: install}
 - {title: Add your robot, note: Write a profile; leave the core alone., page: robot-add}
 
+# The first-week path on the home page: pages in reading order. Readers tick them off in their
+# own browser; nothing is stored anywhere else.
+learning_path:
+- {page: start, note: 'What we build and how the teams split the work'}
+- {page: architecture, note: 'The three layers and the rule between them'}
+- {page: install, note: 'Pick a robot and a ROS version, then check'}
+- {page: robot-sim, note: 'Try everything without a robot'}
+- {page: how-we-work, note: 'Lanes, branches and reviews'}
+- {page: evaluating, note: 'How a change is judged'}
+- {page: benchmarks, note: 'The numbers a change must not make worse'}
+- {page: glossary, note: 'The words used on every page'}
+
 # Modules: one group per lane, opening with its lane card.
 features:
 - {id: m-interfaces, title: Interfaces, card: docs/lanes/interfaces.md, pages: []}

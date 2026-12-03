@@ -292,7 +292,14 @@ def build() -> str:
     for s in home["status"]:
         if s["kind"] not in STATUS_KINDS:
             raise ValueError(f"status kind {s['kind']!r} is not one of {sorted(STATUS_KINDS)}")
+    page_ids = {p["id"] for p in pages}
+    learn = []
+    for q in home.get("learning_path", []):
+        if q["page"] not in page_ids:
+            raise ValueError(f"learning_path names unknown page {q['page']!r}")
+        learn.append({"to": q["page"], "note": q["note"]})
     data = {
+        "learn": learn,
         "pages": [
             {k: p[k] for k in ("id", "title", "section", "group") if p.get(k) is not None}
             for p in pages
