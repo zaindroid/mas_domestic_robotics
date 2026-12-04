@@ -25,6 +25,8 @@ lane.
 - A file belongs to exactly one lane. CI refuses a file with no lane or two.
 - A change to another lane's file goes through that lane's owner.
 - A change to an interface in the interfaces lane needs the owners of every lane that uses it.
+- How owners are named, and who covers for them, is proposed on the
+  [working rules](../kb/working-rules.md) page.
 
 ## A lane becomes real when
 

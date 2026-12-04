@@ -65,3 +65,27 @@ A failing or flaky test is reported and fixed at its cause.
 - **No personal data in git.** No photos or recordings of people. Faces saved by the robot during a
   run are deleted after the run.
 - **Commit as yourself.** Not from the robot's shared account.
+
+## Owners and maintainers
+
+> **Status: proposal.** The maintainers of the main repository decide this. Nothing in this section
+> is in force until they agree to it and fill in `lanes.yaml`.
+
+| Role | Who | Does |
+|---|---|---|
+| Maintainers | the supervisor and one or two senior members | approve changes to these rules, to `lanes.yaml` and to `.github/CODEOWNERS`; hold admin rights on GitHub |
+| Lane owner | one person per lane, first in the lane's `owners:` list in `lanes.yaml` | reviews pull requests in the lane; keeps its tests and benchmark rows working |
+| Deputy | a second person per lane, second in `owners:` | reviews when the owner is away |
+| Everyone | | works on a branch and opens a pull request; never pushes to `main` |
+
+How it runs:
+
+- **Semester start.** The maintainers name an owner and a deputy for every lane in one pull request
+  that edits `lanes.yaml`, and update `.github/CODEOWNERS` to match.
+- **Reviews.** The owner reviews within three working days. After that, the deputy may approve.
+- **Leaving.** An owner who leaves names a successor in a pull request before they go. A lane with
+  no owner falls back to the maintainers.
+- **Changing a rule.** A pull request to this page, approved by a maintainer. The history of this
+  file then shows when and why each rule changed.
+- **Checking.** Until there is CI, the owner checks these rules in review. A script that anyone can
+  run before a pull request comes next, then CI runs the same script on every pull request.
