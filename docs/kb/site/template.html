@@ -264,9 +264,9 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .team h3 { margin: 0; font: 700 22px/1.2 var(--display); font-stretch: 100%; }
 .team .tick { margin-left: auto; }
 .team p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.facts { margin-top: auto; display: flex; flex-direction: column; }
 .chip { font: 500 12px/1 var(--mono); padding: 5px 8px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); }
-.team .measure { display: flex; gap: 8px; align-items: baseline; padding-top: 10px; margin-top: 4px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--ink-2); }
+.team .measure { display: flex; gap: 8px; align-items: baseline; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line-2); font-size: 13px; color: var(--ink-2); }
 .team .measure span { flex: none; }
 .team .measure b { color: var(--ink); font-weight: 600; }
 
@@ -533,6 +533,15 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 const DATA = /*__DATA__*/;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TRACK_ICON = {
+  "track-perception": `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`,
+  "track-manipulation": `<path d="M7 11V6a2 2 0 0 1 4 0v4M11 9V4a2 2 0 0 1 4 0v6M15 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.6-4.4a1.8 1.8 0 0 1 3-1.9L7 14"/>`,
+  "track-navigation": `<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>`,
+  "track-hri": `<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>`,
+  "track-task": `<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>`,
+  "track-infra": `<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>`,
+};
+const trackIcon = (t, px) => `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRACK_ICON[t.id] || ""}</svg>`;
 const TEAM = Object.fromEntries(DATA.teams.map(t => [t.id, t]));
 const PAGE = Object.fromEntries(DATA.pages.map(p => [p.id, p]));
 const ORDER = DATA.pages.map(p => p.id);
@@ -738,7 +747,7 @@ function home() {
 
   <section class="section" id="tracks">
     <div class="section-head"><div><span class="kick">One team, six tracks</span><h2>Tracks</h2><p>The b-it-bots@Home team works in six tracks. Each track owns its modules (lanes). Pick one, read its page, then its lane card.</p></div></div>
-    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${esc(t.name[0])}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="chips">${t.lanes.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</div><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></a>`).join("")}</div>
+    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${trackIcon(t, 20)}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="facts"><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></div></a>`).join("")}</div>
   </section>
 
   <section class="section">
@@ -801,7 +810,7 @@ function docView(id) {
   let md = d.md, head = "";
   if (t) {
     md = md.replace(/^# .*\n/, "");
-    head = `<div class="team-head"><div class="row-h"><span class="bubble">${esc(t.name[0])}</span><h1>${esc(t.name)}</h1></div><p>${esc(t.mission)}</p><div class="chips">${t.lanes.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</div></div>`;
+    head = `<div class="team-head"><div class="row-h"><span class="bubble">${trackIcon(t, 26)}</span><h1>${esc(t.name)}</h1></div><p>${esc(t.mission)}</p></div>`;
   }
   const i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
   const src = d.src.replace("https://github.com/b-it-bots/mas_domestic_robotics/blob/main/", "");
