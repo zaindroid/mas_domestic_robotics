@@ -5,6 +5,7 @@ pages:
 - {id: architecture, title: Architecture, file: architecture.md, section: Start}
 - {id: install, title: Install, file: install.md, section: Start}
 - {id: how-we-work, title: How we work, file: how-we-work.md, section: Workflow}
+- {id: working-rules, title: Working rules, file: working-rules.md, section: Workflow}
 - {id: evaluating, title: Evaluating changes, file: evaluating-changes.md, section: Workflow}
 - {id: benchmarks, title: Benchmarks, file: benchmarks.md, section: Workflow}
 - {id: agents, title: Coding agents, file: agents.md, section: Workflow}

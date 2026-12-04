@@ -269,6 +269,10 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .principle { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 1px 2px rgba(8, 58, 85, .04); }
+.principle { text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.principle:hover { border-color: var(--brand-2); box-shadow: var(--lift); transform: translateY(-2px); }
+.more-link { font-weight: 600; font-size: 14.5px; color: var(--blue-ink); text-decoration: none; }
+.more-link:hover { text-decoration: underline; }
 .principle .bubble { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #ffffff; }
 .principle b { display: block; font: 700 18px/1.25 var(--display); font-stretch: 100%; margin-bottom: 4px; }
 .principle span { font-size: 14.5px; color: var(--ink-2); }
@@ -470,6 +474,26 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 .ff-arr { color: var(--brand-2); font-size: 18px; line-height: 1; padding: 0 2px; }
 .fig-kind { display: block; margin-bottom: 10px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
 
+.rule-fig { margin: 4px 0 18px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line-2); }
+.rule-fig .fig { max-height: 190px; }
+.fig .risk { stroke: var(--risk); fill: none; stroke-width: 2; stroke-linecap: round; }
+.fig .risk-box { fill: color-mix(in srgb, var(--risk) 10%, var(--card)); stroke: var(--risk); stroke-width: 1.4; }
+.fig .risk-t { font: 600 11px var(--body); fill: var(--risk); }
+.fig .ok-t { font: 700 12px var(--body); fill: var(--ok); }
+.fig .ok-box { fill: color-mix(in srgb, var(--ok) 12%, var(--card)); stroke: var(--ok); stroke-width: 1.4; }
+.fig .bar-main { fill: var(--brand-tint); }
+.fig .bar-new { fill: var(--brand-2); }
+.fig .big { font: 700 15px var(--display); fill: var(--brand); }
+article p.do, article p.dont, article p.why { margin: 8px 0; padding: 10px 14px 10px 42px; position: relative; border-radius: 10px; font-size: 15px; }
+article p.do { background: color-mix(in srgb, var(--ok) 9%, var(--card)); }
+article p.dont { background: color-mix(in srgb, var(--risk) 8%, var(--card)); }
+article p.why { background: var(--brand-soft); }
+article p.do::before, article p.dont::before, article p.why::before { position: absolute; left: 14px; top: 11px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #ffffff; font: 700 11px/1 var(--body); }
+article p.do::before { content: "✓"; background: var(--ok); }
+article p.dont::before { content: "✕"; background: var(--risk); }
+article p.why::before { content: "?"; background: var(--brand-2); }
+article p.do strong, article p.dont strong, article p.why strong { font-weight: 700; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) { .doc-grid, .doc-grid.wide { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 @media (max-width: 1080px) {
@@ -650,6 +674,45 @@ function figuresFor(id) {
   return out;
 }
 
+// Illustrations for the working rules page, in the same style as the track drawings.
+const RULE_FIGS = {
+  owner: () => `${ARROW}
+    <circle class="obj" cx="30" cy="40" r="13"/><circle class="obj" cx="30" cy="112" r="13"/>
+    ${lab(30, 72, "anyone", "middle", "lab-s")}
+    <path class="thin on" d="M44 44 L92 70 M44 108 L92 84" marker-end="url(#fa)"/>
+    <rect class="pill" x="96" y="62" width="96" height="30" rx="15"/>${lab(144, 81, "pull request", "middle", "pill-t")}
+    <path class="thin on" d="M194 77 L222 77" marker-end="url(#fa)"/>
+    <circle class="hl" cx="242" cy="77" r="15"/><path d="M235 77 l5 5 l9 -10" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${lab(242, 112, "lane owner", "middle")}${lab(242, 126, "reviews", "middle", "lab-s")}
+    <path class="thin on" d="M258 77 L272 77" marker-end="url(#fa)"/>
+    <path class="b" d="M278 40 h52 l14 14 v62 h-66 z"/><path class="thin" d="M330 40 v14 h14"/>
+    ${lab(311, 76, "receptionist", "middle", "lab-s")}${lab(311, 88, ".py", "middle", "lab-s")}
+    <rect class="pill" x="284" y="96" width="54" height="14" rx="7"/>${lab(311, 106, "lane: task", "middle", "lab-s")}`,
+  core: () => `${ARROW}
+    ${[["Core: skills and tasks", 1], ["Interfaces: base, arm, camera, speech", 0], ["Transport: ROS 1 or ROS 2", 0], ["Robot profile: HSR, sim, yours", 0]].map(([t, k], i) => `<rect class="${k ? "bub-on" : "pill"}" x="20" y="${10 + i * 34}" width="220" height="26" rx="8"/>${lab(130, 27 + i * 34, t, "middle", k ? "bub-on-t" : "pill-t")}`).join("")}
+    <path class="thin on" d="M12 128 V20" marker-end="url(#fa)"/>
+    <path class="risk" d="M244 23 C 274 23, 282 60, 284 96" stroke-dasharray="5 4"/>
+    <circle cx="270" cy="44" r="10" class="risk-box"/><path class="risk" d="M265 39 l10 10 M275 39 l-10 10"/>
+    <rect class="risk-box" x="252" y="100" width="100" height="40" rx="8"/>${lab(302, 117, "import rospy", "middle", "risk-t")}${lab(302, 131, "hsrb_interface", "middle", "risk-t")}
+    ${lab(302, 152, "never inside core/", "middle", "lab-s")}`,
+  score: () => `<line class="floor" x1="40" y1="128" x2="250" y2="128"/>
+    <rect class="bar-main" x="70" y="58" width="56" height="70" rx="4"/><rect class="bar-new" x="160" y="43" width="56" height="85" rx="4"/>
+    ${lab(98, 50, "14 / 20", "middle", "big")}${lab(188, 35, "17 / 20", "middle", "big")}
+    ${lab(98, 144, "main", "middle")}${lab(188, 144, "your branch", "middle")}
+    ${lab(145, 14, "grasp success, an example row", "middle", "lab-s")}
+    <rect class="pill" x="262" y="34" width="92" height="22" rx="11"/>${lab(308, 49, "same data", "middle", "pill-t")}
+    <rect class="pill" x="262" y="62" width="92" height="22" rx="11"/>${lab(308, 77, "same trials", "middle", "pill-t")}
+    <rect class="ok-box" x="262" y="96" width="92" height="26" rx="13"/>${lab(308, 113, "better: merge", "middle", "ok-t")}`,
+  checks: () => `${ARROW}
+    ${[["test_detect", 1], ["test_pick", 0], ["test_place", 1]].map(([t, ok], i) => `<rect class="${ok ? "pill" : "risk-box"}" x="16" y="${16 + i * 40}" width="120" height="28" rx="14"/>${lab(30, 34 + i * 40, t, "start", ok ? "pill-t" : "risk-t")}${lab(122, 35 + i * 40, ok ? "✓" : "✕", "middle", ok ? "ok-t" : "risk-t")}`).join("")}
+    <path class="thin on" d="M140 70 L176 70" marker-end="url(#fa)"/>
+    <rect class="bub-on" x="180" y="54" width="100" height="32" rx="16"/>${lab(230, 74, "fix the cause", "middle", "bub-on-t")}
+    <path class="thin on" d="M284 70 L302 70" marker-end="url(#fa)"/>
+    <rect class="ok-box" x="306" y="56" width="48" height="28" rx="14"/>${lab(330, 75, "✓", "middle", "ok-t")}
+    <rect class="risk-box" x="186" y="112" width="88" height="24" rx="6"/>${lab(230, 128, "skip / delete", "middle", "risk-t")}<line class="risk" x1="190" y1="124" x2="270" y2="124"/>
+    ${lab(230, 152, "never", "middle", "lab-s")}`,
+};
+
 const TEAM = Object.fromEntries(DATA.teams.map(t => [t.id, t]));
 const PAGE = Object.fromEntries(DATA.pages.map(p => [p.id, p]));
 const ORDER = DATA.pages.map(p => p.id);
@@ -673,7 +736,7 @@ const GLOSS_BY = Object.fromEntries(GLOSS.map(g => [g.term.toLowerCase(), g]));
 function glossify(art) {
   if (!GLOSS_RE) return;
   const used = new Set();
-  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .fig-card, .status-board, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .fig-card, .status-board, .rule-fig, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
   for (let node of nodes) {
     GLOSS_RE.lastIndex = 0; let m;
@@ -836,12 +899,12 @@ function home() {
   </section>
 
   <section class="section">
-    <div class="section-head"><div><span class="kick">House rules</span><h2>Working rules</h2></div></div>
+    <div class="section-head"><div><span class="kick">House rules</span><h2>Working rules</h2></div><a class="more-link" href="#working-rules">All seven rules, with examples →</a></div>
     <div class="principles">
-      <div class="principle"><span class="bubble">${svgIcon(`<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`)}</span><div><b>One owner per file</b><span>Every file belongs to one lane (<code>lanes.yaml</code>). The lane owner reviews; anyone may propose a change by pull request.</span></div></div>
-      <div class="principle"><span class="bubble">${svgIcon(`<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>`)}</span><div><b>The core is robot-independent</b><span>Nothing under <code>core/</code> imports ROS or a robot package. Robot code lives in a robot profile.</span></div></div>
-      <div class="principle"><span class="bubble">${svgIcon(`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`)}</span><div><b>Replacements need a scorecard</b><span>Measured against the current version on the same data, numbers in the pull request.</span></div></div>
-      <div class="principle"><span class="bubble">${svgIcon(`<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>`)}</span><div><b>No weakened checks</b><span>A failing or flaky test is reported and fixed at its cause, never skipped.</span></div></div>
+      <a class="principle" href="#working-rules"><span class="bubble">${svgIcon(`<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`)}</span><div><b>One owner per file</b><span>Every file belongs to one lane (<code>lanes.yaml</code>). The lane owner reviews; anyone may propose a change by pull request.</span></div></a>
+      <a class="principle" href="#working-rules"><span class="bubble">${svgIcon(`<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>`)}</span><div><b>The core is robot-independent</b><span>Nothing under <code>core/</code> imports ROS or a robot package. Robot code lives in a robot profile.</span></div></a>
+      <a class="principle" href="#working-rules"><span class="bubble">${svgIcon(`<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`)}</span><div><b>Replacements need a scorecard</b><span>Measured against the current version on the same data, numbers in the pull request.</span></div></a>
+      <a class="principle" href="#working-rules"><span class="bubble">${svgIcon(`<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>`)}</span><div><b>No weakened checks</b><span>A failing or flaky test is reported and fixed at its cause, never skipped.</span></div></a>
     </div>
   </section>`;
 }
@@ -1019,6 +1082,8 @@ function enhanceDoc(id) {
   const top = art.querySelector(".team-head") || art.querySelector("h1");
   if (top) top.insertAdjacentHTML("afterend", meta); else art.insertAdjacentHTML("afterbegin", meta);
   art.querySelector(".meta").insertAdjacentHTML("afterend", figuresFor(id));
+  art.querySelectorAll(".rule-fig").forEach(el => { const f = RULE_FIGS[el.dataset.fig]; if (f) el.innerHTML = `<svg class="fig" viewBox="0 0 360 160" role="img" aria-hidden="true">${f()}</svg>`; });
+  art.querySelectorAll("p > strong:first-child").forEach(st => { const k = { "Do:": "do", "Don't:": "dont", "Why:": "why" }[st.textContent.trim()]; if (k && st.parentElement.firstChild === st) st.parentElement.classList.add(k); });
   if (id === "status") { art.insertAdjacentHTML("beforeend", statusBoard()); mountStatus(); }
   const bar = tagRow("Code", d.code) + tagRow("Tests", d.tests, "test");
   if (bar) $(".meta", art).insertAdjacentHTML("afterend", `<div class="codebar">${bar}</div>`);

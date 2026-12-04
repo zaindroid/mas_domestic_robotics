@@ -1,0 +1,64 @@
+# Working rules
+
+Four rules shape the code, so it runs on any robot and stays understandable for the next students.
+Three more keep the repository clean.
+
+## One owner per file
+
+<div class="rule-fig" data-fig="owner"></div>
+
+Every file belongs to one lane, written down in `lanes.yaml`. The lane owner reviews changes to it;
+anyone may propose a change by pull request.
+
+**Do:** change `receptionist.py` on a branch and open a pull request.
+
+**Don't:** copy it to `receptionist_<name>.py`. A personal copy is a branch, not a file.
+
+**Why:** one version of every file, and one person who knows it.
+
+## The core is robot-independent
+
+<div class="rule-fig" data-fig="core"></div>
+
+Nothing under `core/` imports ROS or a robot package. Code that talks to a particular robot lives in
+that robot's profile. CI refuses a change that breaks this.
+
+**Do:** move the robot through the `Base` interface from `core/interfaces`.
+
+**Don't:** `import rospy` or a robot package such as `hsrb_interface` inside `core/`.
+
+**Why:** the same skills then run on the HSR, in simulation and on the next robot.
+
+## Replacements need a scorecard
+
+<div class="rule-fig" data-fig="score"></div>
+
+A new method replaces an old one when its lane's benchmark rows show it is better, measured on the
+same data. The numbers go in the pull request; [Evaluating changes](evaluating-changes.md) says how.
+
+**Do:** run the row's command on `main` and on your branch, with the same data and the same number
+of trials, and paste both outputs.
+
+**Don't:** offer three good runs or a demo video as the result.
+
+**Why:** "better" is decided by the numbers, not by who presents it.
+
+## No weakened checks
+
+<div class="rule-fig" data-fig="checks"></div>
+
+A failing or flaky test is reported and fixed at its cause.
+
+**Do:** report it, find out why it fails, and fix that.
+
+**Don't:** skip it, delete it or loosen its limit.
+
+**Why:** a check that is switched off protects nobody.
+
+## Three more
+
+- **No large files in git.** Model weights, maps of real buildings, datasets and audio go to the
+  team's storage; the repository holds a download script and a checksum.
+- **No personal data in git.** No photos or recordings of people. Faces saved by the robot during a
+  run are deleted after the run.
+- **Commit as yourself.** Not from the robot's shared account.

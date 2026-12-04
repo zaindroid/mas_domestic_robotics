@@ -14,17 +14,7 @@
 
 ## Rules
 
-- **One owner per file.** `lanes.yaml` says which lane owns every file. No personal copies:
-  `receptionist_<name>.py` is a branch, not a file.
-- **The core imports no ROS and no robot package.** CI refuses a change that does.
-- **A replacement needs a scorecard.** Numbers before and after, on the same data, in the pull
-  request ([evaluating-changes.md](evaluating-changes.md)).
-- **No weakened checks.** A failing or flaky test is reported and fixed at its cause.
-- **No large files in git.** Model weights, maps of real buildings, datasets and audio go to the
-  team's storage; the repository holds a download script and a checksum.
-- **No personal data in git.** No photos or recordings of people. Faces saved by the robot during
-  a run are deleted after the run.
-- **Commit as yourself.** Not from the robot's shared account.
+Seven rules, with examples and the reason for each, are on the [working rules](working-rules.md) page.
 
 ## Competition branches
 
