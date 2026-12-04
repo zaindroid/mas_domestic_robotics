@@ -4,7 +4,7 @@ name: Knowledge base site
 
 on:
   push:
-    branches: [noetic]
+    branches: [noetic, docs/kb-redesign]
     paths:
       - docs/kb/**
       - docs/lanes/**
