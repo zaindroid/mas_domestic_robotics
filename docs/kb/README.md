@@ -25,9 +25,9 @@ writing a profile for it, not by changing the core.
                          HRI ────────┘
 ```
 
-## Teams and what they own
+## Tracks and what they own
 
-| Team | Owns (lanes) | Page |
+| Track | Owns (lanes) | Page |
 |---|---|---|
 | Perception | object, plane and person perception | [teams/perception.md](teams/perception.md) |
 | Manipulation | grasping, placing, handover, furniture | [teams/manipulation.md](teams/manipulation.md) |
@@ -36,7 +36,7 @@ writing a profile for it, not by changing the core.
 | Task | behaviour trees and the RoboCup tests | [teams/task.md](teams/task.md) |
 | Infra | interfaces, transports, robot profiles, install, CI | [teams/infra.md](teams/infra.md) |
 
-A **lane** is a module with one owner, its own tests and a written interface. Pick a team, read
+A **lane** is a module with one owner, its own tests and a written interface. The team works in these tracks; they are not separate teams. Pick a track, read
 its page, then read the lane card of the module you want to work on.
 
 ## Your first week
@@ -53,7 +53,7 @@ RoboCup@Home 2026 has one league and all teams run the same tests: General Purpo
 (GPSR), the Pick and Place Challenge, the Human Robot Interaction Challenge, Restaurant and the
 Final. The rulebook is at
 [github.com/RoboCupAtHome/RuleBook](https://github.com/RoboCupAtHome/RuleBook). Each test and the
-skills it needs are listed on the [Task team page](teams/task.md).
+skills it needs are listed on the [Task track page](teams/task.md).
 
 ## Where things are
 

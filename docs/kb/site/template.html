@@ -520,7 +520,7 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 
 <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input id="q" type="search" placeholder="Search pages, teams, commands" autocomplete="off" aria-label="Search">
+    <input id="q" type="search" placeholder="Search pages, tracks, commands" autocomplete="off" aria-label="Search">
     <div class="results" id="results"></div>
     <div class="hint"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>[</kbd> <kbd>]</kbd> previous / next page</span></div>
   </div>
@@ -620,7 +620,7 @@ document.addEventListener("click", async e => {
 const SEC_ICON = {
   "Start": `<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>`,
   "Workflow": `<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3-12 6.6"/>`,
-  "Teams": `<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 14.5A5.5 5.5 0 0 1 21 20"/>`,
+  "Tracks": `<path d="M4 4v16M12 4v16M20 4v16"/><circle cx="4" cy="9" r="1.8"/><circle cx="12" cy="14" r="1.8"/><circle cx="20" cy="7" r="1.8"/>`,
   "Robots": `<rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M2.5 12.5v3M21.5 12.5v3"/>`,
   "Modules": `<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>`,
   "Engineering guides": `<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>`,
@@ -737,7 +737,7 @@ function home() {
   </section>
 
   <section class="section" id="teams">
-    <div class="section-head"><div><span class="kick">Who owns what</span><h2>Teams</h2><p>Every module (lane) has one owning team. Pick one, read its page, then its lane card.</p></div></div>
+    <div class="section-head"><div><span class="kick">One team, six tracks</span><h2>Tracks</h2><p>The b-it-bots@Home team works in six tracks. Each track owns its modules (lanes). Pick one, read its page, then its lane card.</p></div></div>
     <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${esc(t.name[0])}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="chips">${t.lanes.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</div><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></a>`).join("")}</div>
   </section>
 
@@ -1020,7 +1020,7 @@ function snippet(text, ts) {
 }
 function drawResults() {
   const ts = terms(), r = $("#results");
-  if (!hits.length) { r.innerHTML = `<div class="empty">Nothing matches. Try a team, a command such as <code>lane-test</code>, or a word such as "scorecard".</div>`; return; }
+  if (!hits.length) { r.innerHTML = `<div class="empty">Nothing matches. Try a track, a command such as <code>lane-test</code>, or a word such as "scorecard".</div>`; return; }
   r.innerHTML = hits.map((h, i) => `<a class="result${i === sel ? " on" : ""}" href="#${h.id}" data-i="${i}"><b>${esc(h.head)}</b>${h.head !== h.page ? `<small>${esc(h.page)}</small>` : ""}${ts.length ? `<p>${snippet(h.text, ts)}</p>` : ""}</a>`).join("");
   const on = r.querySelector(".result.on"); if (on) on.scrollIntoView({ block: "nearest" });
 }

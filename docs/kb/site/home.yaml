@@ -8,12 +8,12 @@ pages:
 - {id: evaluating, title: Evaluating changes, file: evaluating-changes.md, section: Workflow}
 - {id: benchmarks, title: Benchmarks, file: benchmarks.md, section: Workflow}
 - {id: agents, title: Coding agents, file: agents.md, section: Workflow}
-- {id: team-perception, title: Perception, file: teams/perception.md, section: Teams}
-- {id: team-manipulation, title: Manipulation, file: teams/manipulation.md, section: Teams}
-- {id: team-navigation, title: Navigation, file: teams/navigation.md, section: Teams}
-- {id: team-hri, title: HRI, file: teams/hri.md, section: Teams}
-- {id: team-task, title: Task, file: teams/task.md, section: Teams}
-- {id: team-infra, title: Infra, file: teams/infra.md, section: Teams}
+- {id: team-perception, title: Perception, file: teams/perception.md, section: Tracks}
+- {id: team-manipulation, title: Manipulation, file: teams/manipulation.md, section: Tracks}
+- {id: team-navigation, title: Navigation, file: teams/navigation.md, section: Tracks}
+- {id: team-hri, title: HRI, file: teams/hri.md, section: Tracks}
+- {id: team-task, title: Task, file: teams/task.md, section: Tracks}
+- {id: team-infra, title: Infra, file: teams/infra.md, section: Tracks}
 - {id: robots, title: Supported robots, file: robots/README.md, section: Robots}
 - {id: robot-hsr, title: Toyota HSR, file: robots/hsr.md, section: Robots}
 - {id: robot-sim, title: Simulation, file: robots/sim.md, section: Robots}
@@ -100,7 +100,7 @@ workflow:
 - {name: Robot, tag: lab arena, note: Checked on the robot.}
 
 quick_links:
-- {title: Start here, note: 'What we build, the teams and your first week.', page: start}
+- {title: Start here, note: 'What we build, the tracks and your first week.', page: start}
 - {title: Architecture, note: 'Core, transport and robot profile.', page: architecture}
 - {title: Install, note: 'Pick a robot and a ROS version, then check.', page: install}
 - {title: Add your robot, note: Write a profile; leave the core alone., page: robot-add}
@@ -108,7 +108,7 @@ quick_links:
 # The first-week path on the home page: pages in reading order. Readers tick them off in their
 # own browser; nothing is stored anywhere else.
 learning_path:
-- {page: start, note: 'What we build and how the teams split the work'}
+- {page: start, note: 'What we build and how the tracks split the work'}
 - {page: architecture, note: 'The three layers and the rule between them'}
 - {page: install, note: 'Pick a robot and a ROS version, then check'}
 - {page: robot-sim, note: 'Try everything without a robot'}

@@ -3,7 +3,7 @@
 A lane is a module with one owner, its own tests and a written interface. `lanes.yaml` at the
 repository root says which lane owns every file.
 
-| Lane | Team | What it is |
+| Lane | Track | What it is |
 |---|---|---|
 | [interfaces](interfaces.md) | Infra | the robot interfaces and data types everything else uses |
 | [perception](perception.md) | Perception | objects, surfaces, people |

@@ -2,7 +2,7 @@
 """Build the knowledge base site: one self-contained HTML page from docs/kb.
 
 The pages are the Markdown files in docs/kb plus the lane cards that docs/kb/site/home.yaml lists;
-the home page's teams, status and workflow come from home.yaml too; the layout is
+the home page's tracks, status and workflow come from home.yaml too; the layout is
 docs/kb/site/template.html. Links between pages on the site become in-page links; links to other
 files in the repository become GitHub links. Interactive diagrams come from
 docs/kb/site/diagrams.yaml. Every page id and code path is checked at build time.
@@ -247,7 +247,7 @@ def sync_benchmarks() -> bool:
 
 
 def site_pages(home: dict[str, Any]) -> list[dict[str, Any]]:
-    """Every page in menu order: the knowledge base (Start, Workflow, Teams, Robots), then Modules
+    """Every page in menu order: the knowledge base (Start, Workflow, Tracks, Robots), then Modules
     (one group per lane, opening with its card), then Engineering guides, then Reference."""
     kb = [{**p, "path": f"docs/kb/{p['file']}"} for p in home["pages"]]
     pages = [p for p in kb if p["section"] != "Reference"]
