@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "docs" / "kb"
 SITE = KB / "site"
 GITHUB = "https://github.com/b-it-bots/mas_domestic_robotics"
+BRANCH = "noetic"  # the default branch; links to files point here
 # True while the docs are a proposal that is not in the repository yet: links to repository
 # files that are not site pages are shown as plain text, and source links are hidden.
 PREVIEW = False
@@ -55,7 +56,7 @@ def relink(md: str, page_path: str, by_path: dict[str, str]) -> str:
         if PREVIEW:
             return f"`{text}`" if "/" in text or "." in text else text
         kind = "tree" if (ROOT / repo_rel).is_dir() else "blob"
-        url = f"{GITHUB}/{kind}/main/{repo_rel}" + (f"#{frag}" if frag else "")
+        url = f"{GITHUB}/{kind}/{BRANCH}/{repo_rel}" + (f"#{frag}" if frag else "")
         return f"[{text}]({url})"
 
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", fix, md)
@@ -83,13 +84,13 @@ def code_link(path: str) -> dict[str, str]:
     if "*" in last and "*" not in head and not path.endswith("/**"):
         if not any(p.is_file() for p in (ROOT / head).glob(last)):
             raise ValueError(f"code path {path!r} matches no file")
-        return {"path": path, "url": f"{GITHUB}/tree/main/{head}"}
+        return {"path": path, "url": f"{GITHUB}/tree/{BRANCH}/{head}"}
     clean = path[:-3] if path.endswith("/**") else path.rstrip("/")
     target = ROOT / clean
     if not target.exists():
         raise ValueError(f"code path {path!r} does not exist")
     kind = "tree" if target.is_dir() else "blob"
-    return {"path": clean + ("/" if kind == "tree" else ""), "url": f"{GITHUB}/{kind}/main/{clean}"}
+    return {"path": clean + ("/" if kind == "tree" else ""), "url": f"{GITHUB}/{kind}/{BRANCH}/{clean}"}
 
 
 def lane_code(card: str) -> tuple[list[str], list[str]]:
@@ -284,7 +285,7 @@ def build() -> str:
         md = (ROOT / p["path"]).read_text(encoding="utf-8")
         docs[p["id"]] = {
             "md": place_diagrams(relink(md, p["path"], by_path), flows),
-            "src": f"{GITHUB}/blob/main/{p['path']}",
+            "src": f"{GITHUB}/blob/{BRANCH}/{p['path']}",
             "code": [code_link(c) for c in p.get("code", [])],
             "tests": [code_link(c) for c in p.get("tests", [])],
             "paths": inline_paths(md),
@@ -308,6 +309,7 @@ def build() -> str:
         "flows": flows,
         "teams": home["teams"],
         "status": home["status"],
+        "branch": BRANCH,
         "life": home["workflow"],
         "preview": PREVIEW,
         "paths": [
