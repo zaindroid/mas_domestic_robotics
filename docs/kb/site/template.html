@@ -87,23 +87,38 @@ h1, h2, h3, h4 { font-family: var(--display); font-stretch: 88%; text-wrap: bala
 .search-btn:hover { border-color: var(--brand-2); color: var(--ink); }
 .search-btn svg { flex: none; }
 .search-btn kbd { margin-left: auto; }
-nav { display: flex; flex-direction: column; gap: 14px; }
-.nav-group { display: flex; flex-direction: column; }
-.nav-group h4 { display: flex; justify-content: space-between; margin: 0 0 4px; padding: 0 20px; font: 600 11.5px/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.nav-group h4 small { font: 500 11.5px var(--mono); letter-spacing: 0; color: var(--ink-2); }
-.nav-group h4 small.full { color: var(--ok); }
-.nav-group a, .nav-fold summary { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 20px 5px 17px; border-left: 3px solid transparent; text-decoration: none; font-size: 14.5px; line-height: 1.45; color: var(--ink); transition: background .15s; }
-.nav-group a:hover, .nav-fold summary:hover { background: var(--tint); }
-.nav-group a.on { border-left-color: var(--brand-2); background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
+.nav-label { display: flex; align-items: center; justify-content: space-between; margin: 0 8px 6px; font: 600 11px/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.nav-label button { border: 0; background: none; padding: 2px 4px; font: 500 11.5px var(--body); letter-spacing: 0; text-transform: none; color: var(--brand); cursor: pointer; border-radius: 4px; }
+.nav-label button:hover { background: var(--tint); }
+.nhome, .nsec-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-decoration: none; text-align: left; font: 600 14.5px/1.3 var(--body); cursor: pointer; transition: background .15s; }
+.nhome:hover, .nsec-head:hover { background: var(--tint); }
+.nhome.on { background: var(--brand-soft); color: var(--brand); }
+.nico { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--panel); color: var(--brand); transition: background .25s, color .25s; }
+.nhome.on .nico, .nsec.here .nico { background: var(--brand-2); color: #ffffff; }
+.nsec.full .nico { background: var(--ok); color: #ffffff; }
+.nsec-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.nsec-t > span { display: flex; justify-content: space-between; gap: 8px; }
+.nsec-t small { font: 500 11.5px/1.3 var(--mono); color: var(--ink-2); }
+.nsec.full .nsec-t small { color: var(--ok); }
+.nbar { height: 3px; border-radius: 99px; background: var(--panel); overflow: hidden; }
+.nbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--brand-2), var(--ok)); transition: width .6s var(--ease); }
+.nsec-head .chev { flex: none; color: var(--ink-2); transition: transform .3s var(--ease); }
+.nsec.open > .nsec-head .chev { transform: rotate(90deg); }
+.nsec-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
+.nsec.open > .nsec-body { grid-template-rows: 1fr; }
+.nsec-body > div { overflow: hidden; }
+.nsec-list { position: relative; margin: 2px 0 8px 23px; padding-left: 12px; border-left: 2px solid var(--line-2); }
+.nsec:not(.open) .nsec-list { visibility: hidden; transition: visibility 0s .32s; }
+.nsec-list a { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 7px; text-decoration: none; font-size: 14px; line-height: 1.4; color: var(--ink-2); transition: background .15s, color .15s; }
+.nsec-list a:hover { background: var(--tint); color: var(--ink); }
+.nsec-list a.on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.nsec-list a.on::before { content: ""; position: absolute; left: -15px; top: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: var(--brand-2); }
+.nsec-list .sub { margin: 6px 0 2px 8px; font: 600 10.5px/1.3 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); opacity: .8; }
 .tick { flex: none; width: 15px; height: 15px; margin-left: auto; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background .25s, border-color .25s; }
 .tick svg { opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--ease); }
 .done > .tick { background: var(--ok); border-color: var(--ok); }
 .done > .tick svg { opacity: 1; transform: none; }
-.nav-fold summary { list-style: none; cursor: pointer; }
-.nav-fold summary::-webkit-details-marker { display: none; }
-.nav-fold summary .chev { margin-left: auto; transition: transform .25s var(--ease); color: var(--ink-2); }
-.nav-fold[open] summary .chev { transform: rotate(90deg); }
-.nav-fold-body a { font-size: 14px; padding-left: 33px; }
 .side-foot { margin: auto 20px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 .side-foot a { color: var(--brand); font-weight: 600; }
 
@@ -128,31 +143,74 @@ nav { display: flex; flex-direction: column; gap: 14px; }
 .view > *, .doc-col > * { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
 
 /* ---------- home ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; padding: 48px 48px 44px; border-radius: 18px; color: var(--on-navy);
-  background: radial-gradient(120% 140% at 100% 0%, #0f6a90 0%, transparent 55%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1.4px); background-size: 22px 22px; mask-image: linear-gradient(100deg, transparent 20%, #000 75%); -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 75%); }
-.hero .tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 12px 5px 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); font: 500 13px/1.3 var(--body); color: #cdeefc; }
+.hero { --mx: 70%; --my: 30%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 8px 40px; align-items: center; padding: 52px 52px 0; border-radius: 22px; color: var(--on-navy);
+  background: radial-gradient(90% 120% at 100% 0%, #0f6a90 0%, transparent 60%), radial-gradient(60% 80% at 0% 100%, #06405a 0%, transparent 70%), linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); box-shadow: 0 30px 60px -30px rgba(8, 55, 76, .55); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, .15) 1px, transparent 1.4px); background-size: 22px 22px; mask-image: linear-gradient(100deg, transparent 15%, #000 70%); -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 70%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(12, 163, 230, .22), transparent 65%); }
+.hero .tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 5px 12px 5px 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); font: 500 13px/1.3 var(--body); color: #cdeefc; }
 .hero .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #48d597; box-shadow: 0 0 0 4px rgba(72, 213, 151, .22); }
-.hero h1 { margin: 0 0 16px; font: 800 clamp(36px, 5vw, 60px)/1 var(--display); font-stretch: 86%; letter-spacing: -.015em; word-spacing: .06em; max-width: 15ch; color: #ffffff; }
+.hero h1 { margin: 0 0 18px; font: 800 clamp(38px, 5.2vw, 64px)/.98 var(--display); font-stretch: 86%; letter-spacing: -.015em; word-spacing: .06em; max-width: 15ch; color: #ffffff; }
 .hero h1 em { font-style: normal; color: #6fd2fb; }
-.hero p { margin: 0; max-width: 54ch; color: #d4e7f0; font-size: 17px; line-height: 1.55; }
-.cmd { display: inline-flex; align-items: center; gap: 0; margin-top: 26px; border-radius: 10px; background: rgba(2, 20, 28, .55); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; max-width: 100%; }
-.cmd code { padding: 11px 14px; color: #ffffff; font: 500 14px/1.4 var(--mono); overflow-wrap: anywhere; }
+.hero p { margin: 0; max-width: 52ch; color: #d4e7f0; font-size: 17.5px; line-height: 1.55; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hbtn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px; text-decoration: none; font: 600 15px/1.2 var(--body); transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.hbtn:active { transform: scale(.97); }
+.hbtn.pri { background: #ffffff; color: var(--navy-2); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
+.hbtn.pri:hover { background: #e1f3fc; }
+.hbtn.pri small { font: 500 12px var(--body); color: #4a6f82; }
+.hbtn.pri .arr { transition: transform .25s var(--ease); }
+.hbtn.pri:hover .arr { transform: translateX(4px); }
+.hbtn.ghost { color: #ffffff; border: 1px solid rgba(255, 255, 255, .28); }
+.hbtn.ghost:hover { background: rgba(255, 255, 255, .1); }
+.builder { margin-top: 30px; padding: 16px; max-width: 600px; border-radius: 14px; background: rgba(2, 20, 28, .35); border: 1px solid rgba(255, 255, 255, .12); }
+.bopts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }
+.bopt { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #a9cbd9; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: rgba(255, 255, 255, .07); }
+.seg button { white-space: nowrap; border: 0; border-radius: 8px; padding: 6px 11px; background: none; color: #cfe3ec; font: 500 13px/1.2 var(--body); cursor: pointer; transition: background .2s, color .2s; }
+.seg button:hover { color: #ffffff; background: rgba(255, 255, 255, .08); }
+.seg button[aria-pressed="true"] { background: #0ca3e6; color: #ffffff; }
+.cmd { display: flex; align-items: center; border-radius: 10px; background: rgba(2, 20, 28, .6); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
+.cmd code { flex: 1; padding: 11px 14px; color: #ffffff; font: 500 14px/1.4 var(--mono); overflow-wrap: break-word; }
 .cmd code::before { content: "$ "; color: #6fd2fb; }
+.cmd code .nw { white-space: nowrap; }
+.cmd code b { color: #6fd2fb; font-weight: 500; transition: color .3s; }
+.cmd code b.flash { color: #48d597; }
 .cmd .copy { align-self: stretch; border-radius: 0; border: 0; border-left: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); color: #e6f0f5; }
 .cmd .copy:hover { background: rgba(255, 255, 255, .14); }
-.hero-note { margin-top: 10px; font-size: 13.5px; color: #a9cbd9; }
-.stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); }
-.stats div { display: flex; flex-direction: column; }
-.stats b { font: 800 30px/1 var(--display); font-stretch: 80%; color: #ffffff; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 13px; color: #a9cbd9; margin-top: 4px; }
-.bot { width: 100%; max-width: 260px; justify-self: center; overflow: visible; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); }
+.hero-note { margin-top: 10px; font-size: 13.5px; color: #a9cbd9; min-height: 1.5em; }
+.hero-art { position: relative; width: 340px; height: 340px; justify-self: center; }
+.orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orbit circle { fill: none; stroke: rgba(111, 210, 251, .28); stroke-width: 1.2; }
+.orbit .o1 { stroke-dasharray: 3 7; transform-origin: 170px 170px; animation: spin 60s linear infinite; }
+.orbit .o2 { stroke-dasharray: 1 10; stroke: rgba(111, 210, 251, .4); stroke-width: 2.4; stroke-linecap: round; transform-origin: 170px 170px; animation: spin 90s linear infinite reverse; }
+.orbit .glow { fill: url(#botGlow); stroke: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.hero-art .bot { position: absolute; left: 70px; top: 62px; width: 200px; }
+.bot { overflow: visible; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .35)); }
 .bot .lamp { animation: lamp 2.4s ease-in-out infinite; }
 .bot .lids { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 @keyframes lamp { 50% { fill: #b9ecff; } }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
 .bot .float { animation: float 6s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-6px); } }
+.bot.hop .float { animation: hop .5s var(--ease); }
+@keyframes hop { 40% { transform: translateY(-14px) rotate(-3deg); } }
+.plat { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 9px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(8, 55, 76, .75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #d4e7f0; font: 600 12.5px/1 var(--body); cursor: pointer; white-space: nowrap; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease), box-shadow .25s; animation: bob 5s ease-in-out infinite; }
+.plat:hover { border-color: #6fd2fb; color: #ffffff; animation-play-state: paused; }
+.plat i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .35); transition: background .25s, box-shadow .25s; }
+.plat[aria-pressed="true"] { background: #ffffff; border-color: #ffffff; color: var(--navy-2); box-shadow: 0 10px 24px -8px rgba(12, 163, 230, .7); }
+.plat[aria-pressed="true"] i { background: #0ca3e6; box-shadow: 0 0 0 4px rgba(12, 163, 230, .25); }
+.plat[data-r="hsr"] { left: -6px; top: 58px; }
+.plat[data-r="sim"] { right: -10px; top: 112px; animation-delay: -1.6s; }
+.plat[data-r="custom"] { left: 26px; bottom: 30px; animation-delay: -3.2s; }
+@keyframes bob { 50% { translate: 0 -5px; } }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 34px -52px 0; border-top: 1px solid rgba(255, 255, 255, .12); background: rgba(2, 20, 28, .25); }
+.stats a { display: flex; flex-direction: column; padding: 18px 26px 20px; text-decoration: none; color: inherit; transition: background .2s; }
+.stats a + a { border-left: 1px solid rgba(255, 255, 255, .1); }
+.stats a:hover { background: rgba(255, 255, 255, .06); }
+.stats b { font: 800 34px/1 var(--display); font-stretch: 80%; color: #ffffff; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: #a9cbd9; margin-top: 6px; }
+.stats a:hover span { color: #ffffff; }
 
 .section { margin-top: 64px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
@@ -432,7 +490,7 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 @media (max-width: 1080px) {
   .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero { grid-template-columns: 1fr; } .bot { display: none; }
+  .hero { grid-template-columns: 1fr; } .hero-art { display: none; }
   .learn { grid-template-columns: 1fr; } .ring-box { flex-direction: row; justify-content: flex-start; text-align: left; }
   .ring { width: 110px; height: 110px; } .ring b { font-size: 28px; }
 }
@@ -443,8 +501,11 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
   .menu-btn { display: inline-block; }
   .topbar, .view { padding-left: 18px; padding-right: 18px; }
   .view { padding-top: 22px; }
-  .hero { padding: 30px 22px; border-radius: 14px; }
-  .stats { gap: 20px; }
+  .hero { padding: 30px 22px 0; border-radius: 16px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 26px -22px 0; }
+  .stats a { padding: 14px 18px 16px; } .stats a:nth-child(3) { border-left: 0; } .stats a:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
+  .builder { padding: 12px; }
+  .hbtn { flex: 1 1 auto; justify-content: center; }
   .steps { grid-template-columns: repeat(var(--n), 44px); justify-content: space-between; }
   .step b { display: none; }
   .step-detail { grid-template-columns: 1fr; }
@@ -459,12 +520,13 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
   article h1 { font-size: 36px; }
   .meta .mark { margin-left: 0; }
 }
-@media (max-width: 540px) { .paths, .teams { grid-template-columns: 1fr; } .section-head h2 { font-size: 27px; } }
+@media (max-width: 540px) { .bopt { width: 100%; justify-content: space-between; } .seg button { padding: 6px 9px; }
+  .paths, .teams { grid-template-columns: 1fr; } .section-head h2 { font-size: 27px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ca3e6"/><stop offset="1" stop-color="#1fa971"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="botGlow"><stop offset="0" stop-color="#0ca3e6" stop-opacity=".45"/><stop offset="1" stop-color="#0ca3e6" stop-opacity="0"/></radialGradient><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ca3e6"/><stop offset="1" stop-color="#1fa971"/></linearGradient></defs></svg>
 <div class="app">
   <aside class="side" id="side" aria-label="Pages">
     <a class="brand" href="#home"><img src="__LOGO__" alt="" width="42" height="42"><b>b-it-bots</b><span>@Home knowledge base</span></a>
@@ -521,10 +583,12 @@ function paintProgress() {
   const n = ORDER.filter(id => READ.has(id)).length;
   $("#me").innerHTML = `<div class="me-top"><span>Your progress</span><b>${n} / ${ORDER.length}</b></div><div class="meter"><i style="width:${(100 * n / ORDER.length).toFixed(1)}%"></i></div>`;
   document.querySelectorAll("[data-read]").forEach(el => el.classList.toggle("done", READ.has(el.dataset.read)));
-  document.querySelectorAll("#nav .nav-group").forEach(g => {
+  document.querySelectorAll("#nav .nsec").forEach(g => {
     const ids = [...g.querySelectorAll("a[data-id]")].map(a => a.dataset.id).filter(id => PAGE[id]);
-    const k = ids.filter(id => READ.has(id)).length, s = g.querySelector("h4 small");
-    if (s) { s.textContent = ids.length ? `${k}/${ids.length}` : ""; s.classList.toggle("full", ids.length > 0 && k === ids.length); }
+    const k = ids.filter(id => READ.has(id)).length;
+    g.querySelector(".nsec-t small").textContent = `${k}/${ids.length}`;
+    g.querySelector(".nbar i").style.width = (100 * k / ids.length).toFixed(1) + "%";
+    g.classList.toggle("full", ids.length > 0 && k === ids.length);
   });
   const learn = $("#learn"); if (learn) paintLearn(learn);
   const mk = document.querySelectorAll(".mark"); mk.forEach(b => { const on = READ.has(b.dataset.page); b.classList.toggle("done", on); b.lastChild.textContent = on ? "Read" : "Mark as read"; b.setAttribute("aria-pressed", String(on)); });
@@ -579,26 +643,59 @@ document.addEventListener("click", async e => {
   b.classList.add("ok"); b.lastChild.textContent = "Copied"; setTimeout(() => { b.classList.remove("ok"); b.lastChild.textContent = "Copy"; }, 1600);
 });
 
-// The menu follows the page list: sections in order, and within a section, folding groups
-// (Modules has one per lane) for pages that carry a group.
+// The menu follows the page list: one folding section per section, in order, with its own icon
+// and progress. A section opens when you are on one of its pages; the others remember how you left them.
+const SEC_ICON = {
+  "Start": `<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>`,
+  "Workflow": `<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3-12 6.6"/>`,
+  "Teams": `<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 14.5A5.5 5.5 0 0 1 21 20"/>`,
+  "Robots": `<rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M2.5 12.5v3M21.5 12.5v3"/>`,
+  "Modules": `<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>`,
+  "Engineering guides": `<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>`,
+  "Reference": `<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6"/>`,
+};
+const HOME_ICON = `<path d="M4 11 12 4l8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/>`;
+const navIcon = d => `<span class="nico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;
+const NAV_KEY = "bitbots-kb-open";
+let OPEN = new Set();
+try { OPEN = new Set(JSON.parse(localStorage.getItem(NAV_KEY)) || []); } catch (e) {}
+const saveOpen = () => { try { localStorage.setItem(NAV_KEY, JSON.stringify([...OPEN])); } catch (e) {} };
 function buildNav() {
-  const link = (id, name) => `<a href="#${id}" data-id="${id}"${PAGE[id] ? ` data-read="${id}"` : ""}><span>${esc(name)}</span>${PAGE[id] ? TICK : ""}</a>`;
+  const link = p => `<a href="#${p.id}" data-id="${p.id}" data-read="${p.id}"><span>${esc(p.group && p.title === "Overview" ? p.group : p.title)}</span>${TICK}</a>`;
   const sections = [];
   for (const p of DATA.pages) {
     let s = sections.find(x => x.title === p.section);
-    if (!s) sections.push(s = { title: p.section, items: [] });
-    if (p.group) {
-      let g = s.items.find(x => x.group === p.group);
-      if (!g) s.items.push(g = { group: p.group, pages: [] });
-      g.pages.push(p);
-    } else s.items.push(p);
+    if (!s) sections.push(s = { title: p.section, pages: [] });
+    s.pages.push(p);
   }
-  sections[0].items.unshift({ id: "home", title: "Home" });
-  $("#nav").innerHTML = sections.map(s => `<div class="nav-group"><h4>${esc(s.title)}<small></small></h4>${s.items.map(it => it.group
-    ? (it.pages.length === 1 ? link(it.pages[0].id, it.group)
-      : `<details class="nav-fold" data-group="${esc(it.group)}"><summary>${esc(it.group)}${CHEV}</summary><div class="nav-fold-body">${it.pages.map(p => link(p.id, p.title)).join("")}</div></details>`)
-    : link(it.id, it.title)).join("")}</div>`).join("");
+  // Pages in a group show the group's name; a group with several pages gets a small heading.
+  const body = s => { let out = "", last = null;
+    for (const p of s.pages) {
+      const many = p.group && s.pages.filter(q => q.group === p.group).length > 1;
+      if (many && p.group !== last) out += `<div class="sub">${esc(p.group)}</div>`;
+      last = p.group; out += many ? `<a href="#${p.id}" data-id="${p.id}" data-read="${p.id}"><span>${esc(p.title)}</span>${TICK}</a>` : link(p);
+    } return out; };
+  $("#nav").innerHTML = `<div class="nav-label"><span>Sections</span><button type="button" id="foldAll">Open all</button></div>
+    <a class="nhome" href="#home" data-id="home">${navIcon(HOME_ICON)}<span>Home</span></a>` +
+    sections.map((s, i) => `<div class="nsec" data-sec="${esc(s.title)}">
+      <button type="button" class="nsec-head" aria-expanded="false" aria-controls="ns${i}">${navIcon(SEC_ICON[s.title] || SEC_ICON.Reference)}
+        <span class="nsec-t"><span>${esc(s.title)}<small></small></span><span class="nbar"><i></i></span></span>${CHEV}</button>
+      <div class="nsec-body" id="ns${i}"><div><div class="nsec-list">${body(s)}</div></div></div></div>`).join("");
+  $("#nav").addEventListener("click", e => {
+    const h = e.target.closest(".nsec-head");
+    if (h) { const sec = h.parentElement; setOpen(sec, !sec.classList.contains("open")); saveOpen(); paintFoldAll(); return; }
+    if (e.target.closest("#foldAll")) {
+      const all = [...document.querySelectorAll(".nsec")], open = !all.every(x => x.classList.contains("open"));
+      all.forEach(x => setOpen(x, open)); saveOpen(); paintFoldAll();
+    }
+  });
+  document.querySelectorAll(".nsec").forEach(x => setOpen(x, OPEN.has(x.dataset.sec)));
 }
+function setOpen(sec, on) {
+  sec.classList.toggle("open", on); sec.querySelector(".nsec-head").setAttribute("aria-expanded", String(on));
+  if (on) OPEN.add(sec.dataset.sec); else OPEN.delete(sec.dataset.sec);
+}
+function paintFoldAll() { const all = [...document.querySelectorAll(".nsec")]; $("#foldAll").textContent = all.every(x => x.classList.contains("open")) ? "Close all" : "Open all"; }
 
 const ROBOT = `<svg class="bot" id="bot" viewBox="0 0 220 220" aria-hidden="true">
   <g class="float">
@@ -615,6 +712,15 @@ const ROBOT = `<svg class="bot" id="bot" viewBox="0 0 220 220" aria-hidden="true
     </g></g>
     <g fill="#0c4f6c"><rect x="92" y="160" width="10" height="10" rx="3"/><rect x="105" y="160" width="10" height="10" rx="3"/><rect x="118" y="160" width="10" height="10" rx="3"/></g>
   </g></svg>`;
+const ROBOTS = [
+  { id: "sim", name: "Simulation", long: "Simulation", note: "No robot needed: the whole stack runs on your laptop." },
+  { id: "hsr", name: "Toyota HSR", long: "Toyota HSR", note: "The lab robot, with its own robot profile." },
+  { id: "custom", name: "Your robot", long: "Your robot", note: "Copies robots/_template to robots/<your name> for you to fill in." },
+];
+const ROSES = [
+  { id: "ros1", name: "ROS 1", note: "Noetic, built with catkin." },
+  { id: "ros2", name: "ROS 2", note: "Built with colcon." },
+];
 const ICONS = [
   `<path d="M5 12h14M13 6l6 6-6 6"/>`,
   `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>`,
@@ -625,21 +731,38 @@ const svgIcon = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none
 
 function home() {
   const modules = new Set(DATA.pages.filter(p => p.group).map(p => p.group)).size;
+  const done = DATA.learn.filter(q => READ.has(q.to)).length, next = DATA.learn.find(q => !READ.has(q.to));
   const kinds = [["ready", "Runs today"], ["measured", "Measured"], ["planned", "Planned"], ["wait", "Waiting"], ["legal", "Legal"]].filter(([k]) => DATA.status.some(s => s.kind === k));
   return `
-  <section class="hero">
+  <section class="hero" id="hero">
     <div>
       <span class="tag">${DATA.preview ? "Preview: the proposed layout, not in the repository yet" : "RoboCup@Home · H-BRS"}</span>
       <h1>Domestic robot software for <em>any platform</em></h1>
       <p>How the b-it-bots@Home code is organised, how to install it on a robot, how a change reaches the robot and how it is judged.</p>
-      <div class="cmd"><code>./tools/install.sh --robot hsr --ros ros1</code>${copyBtn("./tools/install.sh --robot hsr --ros ros1")}</div>
-      <div class="hero-note">Choose the robot and the ROS version when you install.</div>
-      <div class="stats"><div><b>${DATA.teams.length}</b><span>teams</span></div><div><b>${modules}</b><span>modules</span></div><div><b>${DATA.pages.length}</b><span>pages</span></div><div><b>${DATA.life.length}</b><span>steps to the robot</span></div></div>
+      <div class="cta">${next ? `<a class="hbtn pri" href="#${next.to}">${done ? `Continue: ${esc(PAGE[next.to].title)}` : "Start the learning path"} <small>${done}/${DATA.learn.length}</small><span class="arr" aria-hidden="true">→</span></a>` : `<a class="hbtn pri" href="#learn-path">Learning path complete <span class="arr" aria-hidden="true">✓</span></a>`}<a class="hbtn ghost" href="#architecture">See the architecture</a></div>
+      <div class="builder" id="builder">
+        <div class="bopts">
+          <div class="bopt"><span id="lr">Robot</span><div class="seg" role="group" aria-labelledby="lr">${ROBOTS.map(r => `<button type="button" data-robot="${r.id}" aria-pressed="${r.id === "hsr"}">${esc(r.name)}</button>`).join("")}</div></div>
+          <div class="bopt"><span id="lv">ROS</span><div class="seg" role="group" aria-labelledby="lv">${ROSES.map(r => `<button type="button" data-ros="${r.id}" aria-pressed="${r.id === "ros1"}">${esc(r.name)}</button>`).join("")}</div></div>
+        </div>
+        <div class="cmd"><code id="cmdText">./tools/install.sh <span class="nw">--robot <b>hsr</b></span> <span class="nw">--ros <b>ros1</b></span></code>${copyBtn("./tools/install.sh --robot hsr --ros ros1")}</div>
+        <div class="hero-note" id="cmdNote" aria-live="polite"></div>
+      </div>
     </div>
-    ${ROBOT}
+    <div class="hero-art">
+      <svg class="orbit" viewBox="0 0 340 340" aria-hidden="true"><circle class="glow" cx="170" cy="170" r="150"/><circle class="o1" cx="170" cy="170" r="160"/><circle class="o2" cx="170" cy="170" r="122"/></svg>
+      ${ROBOT}
+      ${ROBOTS.map(r => `<button type="button" class="plat" data-r="${r.id}" aria-pressed="${r.id === "hsr"}" title="Install for ${esc(r.long)}"><i></i>${esc(r.long)}</button>`).join("")}
+    </div>
+    <div class="stats">
+      <a href="#teams"><b data-n="${DATA.teams.length}">${DATA.teams.length}</b><span>teams, one per area</span></a>
+      <a href="#m-interfaces"><b data-n="${modules}">${modules}</b><span>modules (lanes)</span></a>
+      <a href="#learn-path"><b data-n="${DATA.pages.length}">${DATA.pages.length}</b><span>pages to read</span></a>
+      <a href="#how-we-work"><b data-n="${DATA.life.length}">${DATA.life.length}</b><span>steps from idea to robot</span></a>
+    </div>
   </section>
 
-  ${DATA.learn.length ? `<section class="section">
+  ${DATA.learn.length ? `<section class="section" id="learn-path">
     <div class="section-head"><div><span class="kick">Your first week</span><h2>Learning path</h2><p>Read these in order. Tick a page off at its end; your progress stays in this browser.</p></div></div>
     <div class="learn" id="learn"></div>
   </section>` : ""}
@@ -657,7 +780,7 @@ function home() {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="teams">
     <div class="section-head"><div><span class="kick">Who owns what</span><h2>Teams</h2><p>Every module (lane) has one owning team. Pick one, read its page, then its lane card.</p></div></div>
     <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${esc(t.name[0])}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="chips">${t.lanes.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</div><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></a>`).join("")}</div>
   </section>
@@ -706,6 +829,34 @@ function mountHome() {
     const on = b.getAttribute("aria-pressed") !== "true";
     $("#legend").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(on && x === b)));
     document.querySelectorAll(".board .row").forEach(r => { r.hidden = on && r.dataset.k !== b.dataset.k; });
+  });
+  // The install picker: choose a robot and a ROS version, the command and the robot follow.
+  const hero = $("#hero"), pick = { robot: "hsr", ros: "ros1" };
+  function paintCmd(flash) {
+    const cmd = `./tools/install.sh --robot ${pick.robot} --ros ${pick.ros}`;
+    $("#cmdText").innerHTML = `./tools/install.sh <span class="nw">--robot <b>${pick.robot}</b></span> <span class="nw">--ros <b>${pick.ros}</b></span>`;
+    $("#builder .copy").dataset.copy = cmd;
+    hero.querySelectorAll("[data-robot]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.robot === pick.robot)));
+    hero.querySelectorAll("[data-ros]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ros === pick.ros)));
+    hero.querySelectorAll(".plat").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === pick.robot)));
+    $("#cmdNote").textContent = `${ROBOTS.find(r => r.id === pick.robot).note} ${ROSES.find(r => r.id === pick.ros).note}`;
+    if (flash && !REDUCE) {
+      $("#cmdText").querySelectorAll("b").forEach(b => { b.classList.add("flash"); setTimeout(() => b.classList.remove("flash"), 500); });
+      const bt = $("#bot"); bt.classList.remove("hop"); void bt.offsetWidth; bt.classList.add("hop");
+    }
+  }
+  hero.addEventListener("click", e => {
+    const r = e.target.closest("[data-robot], .plat"), v = e.target.closest("[data-ros]");
+    if (r) { pick.robot = r.dataset.robot || r.dataset.r; paintCmd(true); }
+    if (v) { pick.ros = v.dataset.ros; paintCmd(true); }
+  });
+  paintCmd(false);
+  // A soft light follows the pointer across the hero.
+  if (!REDUCE) hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); }, { passive: true });
+  // The numbers count up once; the final values are already in the page.
+  if (!REDUCE) hero.querySelectorAll(".stats b").forEach((b, i) => {
+    const n = +b.dataset.n, t0 = performance.now() + 250 + i * 90;
+    (function tick(t) { const k = Math.min(1, Math.max(0, (t - t0) / 900)); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1 && b.isConnected) requestAnimationFrame(tick); })(t0);
   });
   // The robot looks at the pointer.
   const eyes = $("#eyes"), bot = $("#bot");
@@ -897,14 +1048,17 @@ function render() {
   const p = PAGE[cur];
   const trail = cur === "home" ? [] : [p.section, ...(p.group ? [p.group] : [])];
   $("#crumbs").innerHTML = cur === "home" ? `<b>Home</b>` : `<a href="#home">Home</a><span aria-hidden="true">/</span>` + trail.map(t => `<span>${esc(t)}</span><span aria-hidden="true">/</span>`).join("") + `<b>${esc(p.title)}</b>`;
-  document.querySelectorAll("#nav .nav-fold").forEach(d => { if (p && d.dataset.group === p.group) d.open = true; });
+  document.querySelectorAll("#nav .nsec").forEach(x => { const here = !!p && x.dataset.sec === p.section; x.classList.toggle("here", here); if (here && !x.classList.contains("open")) { setOpen(x, true); saveOpen(); } });
+  paintFoldAll();
   if (DATA.preview) { $("#ghLink").hidden = true; $("#sideFoot").textContent = "Preview. Not in the repository yet. Your reading progress stays in this browser."; }
   $("#ghLink").href = cur === "home" ? "https://github.com/b-it-bots/mas_domestic_robotics/tree/main/docs/kb" : DATA.docs[cur].src;
   document.querySelectorAll("#nav a").forEach(a => { const on = a.dataset.id === cur; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  const onLink = $("#nav a.on"); if (onLink && onLink.scrollIntoViewIfNeeded) onLink.scrollIntoViewIfNeeded();
+  const onLink = $("#nav a.on"); if (onLink) setTimeout(() => { const r = onLink.getBoundingClientRect(), sd = $("#side"); if (r.bottom > innerHeight - 20 || r.top < 0) sd.scrollTop += r.top - innerHeight / 2; }, 340);
   $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false");
   document.title = (cur === "home" ? "" : p.title + " · ") + "b-it-bots@Home Knowledge Base";
   window.scrollTo(0, 0); hideTip(); paintProgress(); onScroll();
+  // A hash that names a part of the home page (#learn-path, #teams) scrolls to it.
+  if (cur === "home" && id && id !== "home") { const el = document.getElementById(id); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth" })); }
 }
 
 const INDEX = [];
