@@ -474,25 +474,25 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 .ff-arr { color: var(--brand-2); font-size: 18px; line-height: 1; padding: 0 2px; }
 .fig-kind { display: block; margin-bottom: 10px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
 
+.dd { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 10px; }
+.dd p { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-2); font-size: 15px; line-height: 1.6; }
+.dd p strong:first-child, article p.why strong:first-child { display: block; margin-bottom: 4px; font: 600 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.dd p.do strong:first-child { color: var(--blue-ink); }
+.dd p.dont strong:first-child { color: var(--ink-2); }
+.dd p.do { border-color: var(--brand-tint); }
+article p.why { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+article p.why strong:first-child { display: inline; margin-right: 8px; color: var(--brand); }
+@media (max-width: 860px) { .dd { grid-template-columns: 1fr; } }
 .rule-fig { margin: 4px 0 18px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line-2); }
 .rule-fig .fig { max-height: 190px; }
-.fig .risk { stroke: var(--risk); fill: none; stroke-width: 2; stroke-linecap: round; }
-.fig .risk-box { fill: color-mix(in srgb, var(--risk) 10%, var(--card)); stroke: var(--risk); stroke-width: 1.4; }
-.fig .risk-t { font: 600 11px var(--body); fill: var(--risk); }
-.fig .ok-t { font: 700 12px var(--body); fill: var(--ok); }
-.fig .ok-box { fill: color-mix(in srgb, var(--ok) 12%, var(--card)); stroke: var(--ok); stroke-width: 1.4; }
+.fig .risk { stroke: color-mix(in srgb, var(--ink-2) 70%, transparent); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.fig .risk-box { fill: var(--tint); stroke: color-mix(in srgb, var(--ink-2) 60%, transparent); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.fig .risk-t { font: 600 11px var(--body); fill: var(--ink-2); }
+.fig .ok-t { font: 700 12px var(--body); fill: #ffffff; }
+.fig .ok-box { fill: var(--brand-2); stroke: var(--brand-2); stroke-width: 1.4; }
 .fig .bar-main { fill: var(--brand-tint); }
 .fig .bar-new { fill: var(--brand-2); }
 .fig .big { font: 700 15px var(--display); fill: var(--brand); }
-article p.do, article p.dont, article p.why { margin: 8px 0; padding: 10px 14px 10px 42px; position: relative; border-radius: 10px; font-size: 15px; }
-article p.do { background: color-mix(in srgb, var(--ok) 9%, var(--card)); }
-article p.dont { background: color-mix(in srgb, var(--risk) 8%, var(--card)); }
-article p.why { background: var(--brand-soft); }
-article p.do::before, article p.dont::before, article p.why::before { position: absolute; left: 14px; top: 11px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #ffffff; font: 700 11px/1 var(--body); }
-article p.do::before { content: "✓"; background: var(--ok); }
-article p.dont::before { content: "✕"; background: var(--risk); }
-article p.why::before { content: "?"; background: var(--brand-2); }
-article p.do strong, article p.dont strong, article p.why strong { font-weight: 700; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) { .doc-grid, .doc-grid.wide { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
@@ -704,7 +704,7 @@ const RULE_FIGS = {
     <rect class="pill" x="262" y="62" width="92" height="22" rx="11"/>${lab(308, 77, "same trials", "middle", "pill-t")}
     <rect class="ok-box" x="262" y="96" width="92" height="26" rx="13"/>${lab(308, 113, "better: merge", "middle", "ok-t")}`,
   checks: () => `${ARROW}
-    ${[["test_detect", 1], ["test_pick", 0], ["test_place", 1]].map(([t, ok], i) => `<rect class="${ok ? "pill" : "risk-box"}" x="16" y="${16 + i * 40}" width="120" height="28" rx="14"/>${lab(30, 34 + i * 40, t, "start", ok ? "pill-t" : "risk-t")}${lab(122, 35 + i * 40, ok ? "✓" : "✕", "middle", ok ? "ok-t" : "risk-t")}`).join("")}
+    ${[["test_detect", 1], ["test_pick", 0], ["test_place", 1]].map(([t, ok], i) => `<rect class="${ok ? "pill" : "risk-box"}" x="16" y="${16 + i * 40}" width="120" height="28" rx="14"/>${lab(30, 34 + i * 40, t, "start", ok ? "pill-t" : "risk-t")}${lab(122, 35 + i * 40, ok ? "✓" : "✕", "middle", ok ? "pill-t" : "risk-t")}`).join("")}
     <path class="thin on" d="M140 70 L176 70" marker-end="url(#fa)"/>
     <rect class="bub-on" x="180" y="54" width="100" height="32" rx="16"/>${lab(230, 74, "fix the cause", "middle", "bub-on-t")}
     <path class="thin on" d="M284 70 L302 70" marker-end="url(#fa)"/>
@@ -1083,7 +1083,8 @@ function enhanceDoc(id) {
   if (top) top.insertAdjacentHTML("afterend", meta); else art.insertAdjacentHTML("afterbegin", meta);
   art.querySelector(".meta").insertAdjacentHTML("afterend", figuresFor(id));
   art.querySelectorAll(".rule-fig").forEach(el => { const f = RULE_FIGS[el.dataset.fig]; if (f) el.innerHTML = `<svg class="fig" viewBox="0 0 360 160" role="img" aria-hidden="true">${f()}</svg>`; });
-  art.querySelectorAll("p > strong:first-child").forEach(st => { const k = { "Do:": "do", "Don't:": "dont", "Why:": "why" }[st.textContent.trim()]; if (k && st.parentElement.firstChild === st) st.parentElement.classList.add(k); });
+  art.querySelectorAll("p > strong:first-child").forEach(st => { const k = { "Do:": "do", "Don't:": "dont", "Why:": "why" }[st.textContent.trim()]; if (k && st.parentElement.firstChild === st) { st.parentElement.classList.add(k); st.textContent = st.textContent.replace(":", ""); } });
+  art.querySelectorAll("p.do").forEach(d => { const n = d.nextElementSibling; if (n && n.matches("p.dont")) { const w = document.createElement("div"); w.className = "dd"; d.before(w); w.append(d, n); } });
   if (id === "status") { art.insertAdjacentHTML("beforeend", statusBoard()); mountStatus(); }
   const bar = tagRow("Code", d.code) + tagRow("Tests", d.tests, "test");
   if (bar) $(".meta", art).insertAdjacentHTML("afterend", `<div class="codebar">${bar}</div>`);
