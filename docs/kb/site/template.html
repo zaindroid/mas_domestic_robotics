@@ -81,11 +81,6 @@ h1, h2, h3, h4 { font-family: var(--display); font-stretch: 100%; text-wrap: bal
 .brand:hover img { transform: rotate(-8deg) scale(1.05); }
 .brand b { align-self: end; display: block; font: 700 21px/1.05 var(--display); font-stretch: 100%; color: var(--ink); }
 .brand span { align-self: start; display: block; font: 400 12.5px/1.3 var(--body); color: var(--ink-2); }
-.me { margin: 0 20px; padding: 12px 14px; border-radius: var(--r); background: var(--tint); border: 1px solid var(--line-2); }
-.me-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--ink-2); }
-.me-top b { font: 700 15px/1 var(--display); color: var(--ink); }
-.meter { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--panel); overflow: hidden; }
-.meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--brand-2); transition: width .6s var(--ease); }
 .search-btn { display: flex; align-items: center; gap: 10px; width: calc(100% - 40px); margin: 0 20px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink-2); font-size: 14px; cursor: pointer; text-align: left; transition: border-color .15s, color .15s; }
 .search-btn:hover { border-color: var(--brand-2); color: var(--ink); }
 .search-btn svg { flex: none; }
@@ -99,13 +94,9 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .nhome.on { background: var(--brand-soft); color: var(--brand); }
 .nico { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: rgba(255, 255, 255, .1); color: #7fd0f4; transition: background .25s, color .25s; }
 .nhome.on .nico, .nsec.here .nico { background: var(--brand-2); color: #ffffff; }
-.nsec.full .nico { background: var(--navy); color: #ffffff; }
 .nsec-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .nsec-t > span { display: flex; justify-content: space-between; gap: 8px; }
 .nsec-t small { font: 500 11.5px/1.3 var(--mono); color: var(--ink-2); }
-.nsec.full .nsec-t small { color: var(--brand); font-weight: 600; }
-.nbar { height: 3px; border-radius: 99px; background: var(--panel); overflow: hidden; }
-.nbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--brand-2); transition: width .6s var(--ease); }
 .nsec-head .chev { flex: none; color: var(--ink-2); transition: transform .3s var(--ease); }
 .nsec.open > .nsec-head .chev { transform: rotate(90deg); }
 .nsec-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease); }
@@ -118,10 +109,6 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .nsec-list a.on { background: rgba(0, 159, 227, .24); color: #ffffff; font-weight: 600; }
 .nsec-list a.on::before { content: ""; position: absolute; left: -15px; top: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: var(--brand-2); }
 .nsec-list .sub { margin: 6px 0 2px 8px; font: 600 10.5px/1.3 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); opacity: .8; }
-.tick { flex: none; width: 15px; height: 15px; margin-left: auto; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background .25s, border-color .25s; }
-.tick svg { opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--ease); }
-.done > .tick { background: var(--brand-2); border-color: var(--brand-2); }
-.done > .tick svg { opacity: 1; transform: none; }
 .side-foot { margin: auto 20px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 .side-foot a { color: #7fd0f4; font-weight: 600; }
 
@@ -193,16 +180,7 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .kick { display: block; margin-bottom: 6px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
 
 /* learning path */
-.learn { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 26px; border-radius: 18px; background: var(--brand-soft); border: 1px solid var(--brand-tint); }
-.ring-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
-.ring { position: relative; width: 148px; height: 148px; }
-.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 11; }
-.ring .bg { stroke: var(--brand-tint); }
-.ring .fg { stroke: var(--brand-2); stroke-linecap: round; transition: stroke-dashoffset .9s var(--ease); }
-.ring div { position: absolute; inset: 0; display: grid; place-content: center; }
-.ring b { font: 700 36px/1 var(--display); font-stretch: 100%; font-variant-numeric: tabular-nums; }
-.ring span { font-size: 12.5px; color: var(--ink-2); }
+.learn { padding: 22px; border-radius: 18px; background: var(--brand-soft); border: 1px solid var(--brand-tint); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 99px; border: 1px solid transparent; background: var(--brand-2); color: var(--on-accent); font: 600 14px/1.2 var(--body); text-decoration: none; cursor: pointer; transition: transform .15s var(--ease), background .2s, box-shadow .2s; }
 .btn:hover { box-shadow: 0 6px 18px -6px var(--brand-2); }
 .btn:active { transform: scale(.97); }
@@ -215,11 +193,8 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .trail .n { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1.5px solid var(--line); font: 600 13px/1 var(--mono); color: var(--ink-2); transition: background .3s, color .3s, border-color .3s; }
 .trail b { display: block; font: 700 16px/1.25 var(--display); font-stretch: 100%; }
 .trail small { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
-.trail .done .n { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
-.trail .next { border-color: var(--brand-2); background: var(--brand-soft); }
-.trail .next .n { border-color: var(--brand-2); color: var(--brand); }
 .trail .go { font: 600 12px var(--body); color: var(--brand); opacity: 0; transition: opacity .2s; }
-.trail a:hover .go, .trail .next .go { opacity: 1; }
+.trail a:hover .go { opacity: 1; }
 
 /* quick links */
 .paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -262,7 +237,6 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 .team .bubble { width: 40px; height: 40px; border-radius: 12px; background: var(--navy); color: #fff; font: 700 18px/1 var(--display); transition: background .25s, transform .35s var(--ease); }
 .team:hover .bubble { background: var(--brand-2); transform: rotate(-6deg); }
 .team h3 { margin: 0; font: 700 22px/1.2 var(--display); font-stretch: 100%; }
-.team .tick { margin-left: auto; }
 .team p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
 .facts { margin-top: auto; display: flex; flex-direction: column; }
 .chip { font: 500 12px/1 var(--mono); padding: 5px 8px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); }
@@ -311,11 +285,6 @@ nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
 article h1 { color: var(--brand); font: 700 46px/1.08 var(--display); letter-spacing: -.035em; margin: 0 0 14px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
 .meta span { display: inline-flex; align-items: center; gap: 6px; }
-.meta .mark { margin-left: auto; }
-.mark { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
-.mark:hover { border-color: var(--brand-2); }
-.mark.done { background: var(--brand-soft); border-color: var(--brand-2); color: var(--brand); }
-.mark .tick { margin: 0; }
 article h2 { color: var(--brand); font: 700 27px/1.2 var(--display); letter-spacing: -.025em; margin: 52px 0 12px; scroll-margin-top: 80px; }
 article h2::before { content: ""; display: block; width: 44px; height: 5px; margin-bottom: 14px; border-radius: 4px; background: var(--brand-2); }
 article h3 { font: 700 20px/1.25 var(--display); margin: 30px 0 8px; scroll-margin-top: 80px; }
@@ -373,9 +342,6 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 .pager small { color: var(--ink-2); font-size: 12.5px; }
 .pager b { font: 700 19px/1.3 var(--display); font-stretch: 100%; color: var(--brand); }
 .pager .next { text-align: right; grid-column: 2; }
-.finish { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 56px; padding: 20px 22px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
-.finish p { margin: 0; flex: 1 1 260px; color: var(--ink-2); font-size: 14.5px; }
-.finish p b { display: block; color: var(--ink); font: 700 18px/1.3 var(--display); }
 .doc-meta { margin-top: 18px; font-size: 13px; color: var(--ink-2); }
 .doc-meta a { color: var(--brand); }
 
@@ -457,8 +423,6 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 .empty { padding: 18px; color: var(--ink-2); font-size: 14px; }
 .hint { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
 
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .35s var(--ease); }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) { .doc-grid, .doc-grid.wide { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
@@ -466,8 +430,6 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
   .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { grid-template-columns: 1fr; } .hero-art { display: none; }
-  .learn { grid-template-columns: 1fr; } .ring-box { flex-direction: row; justify-content: flex-start; text-align: left; }
-  .ring { width: 110px; height: 110px; } .ring b { font-size: 28px; }
 }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
@@ -490,7 +452,6 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
   .top-right .gh { display: none; }
   .theme button span { display: none; }
   article h1 { font-size: 36px; }
-  .meta .mark { margin-left: 0; }
 }
 @media (max-width: 540px) {
   .paths, .teams { grid-template-columns: 1fr; } .section-head h2 { font-size: 27px; } }
@@ -502,10 +463,9 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 <div class="app">
   <aside class="side" id="side" aria-label="Pages">
     <a class="brand" href="#home"><img src="__LOGO__" alt="" width="42" height="42"><b>b-it-bots</b><span>@Home knowledge base</span></a>
-    <div class="me" id="me"></div>
     <button class="search-btn" id="openSearch" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
     <nav id="nav"></nav>
-    <div class="side-foot" id="sideFoot">Source: <a href="https://github.com/b-it-bots/mas_domestic_robotics/tree/main/docs/kb">docs/kb</a>. Edit by pull request. Your reading progress stays in this browser.</div>
+    <div class="side-foot" id="sideFoot">Source: <a href="https://github.com/b-it-bots/mas_domestic_robotics/tree/main/docs/kb">docs/kb</a>. Edit by pull request.</div>
   </aside>
   <div class="main">
     <header class="topbar">
@@ -526,7 +486,6 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
   </div>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
@@ -547,32 +506,11 @@ const PAGE = Object.fromEntries(DATA.pages.map(p => [p.id, p]));
 const ORDER = DATA.pages.map(p => p.id);
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const slug = s => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const TICK = `<span class="tick" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span>`;
 const CHEV = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
 
-// ---------- reading progress: kept in this browser only ----------
-const KEY = "bitbots-kb-read";
-let READ = new Set();
-try { READ = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch (e) {}
-function setRead(id, on) {
-  if (on) READ.add(id); else READ.delete(id);
-  try { localStorage.setItem(KEY, JSON.stringify([...READ])); } catch (e) {}
-  paintProgress();
-}
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
-function paintProgress() {
-  const n = ORDER.filter(id => READ.has(id)).length;
-  $("#me").innerHTML = `<div class="me-top"><span>Your progress</span><b>${n} / ${ORDER.length}</b></div><div class="meter"><i style="width:${(100 * n / ORDER.length).toFixed(1)}%"></i></div>`;
-  document.querySelectorAll("[data-read]").forEach(el => el.classList.toggle("done", READ.has(el.dataset.read)));
-  document.querySelectorAll("#nav .nsec").forEach(g => {
-    const ids = [...g.querySelectorAll("a[data-id]")].map(a => a.dataset.id).filter(id => PAGE[id]);
-    const k = ids.filter(id => READ.has(id)).length;
-    g.querySelector(".nsec-t small").textContent = `${k}/${ids.length}`;
-    g.querySelector(".nbar i").style.width = (100 * k / ids.length).toFixed(1) + "%";
-    g.classList.toggle("full", ids.length > 0 && k === ids.length);
-  });
-  const learn = $("#learn"); if (learn) paintLearn(learn);
-  const mk = document.querySelectorAll(".mark"); mk.forEach(b => { const on = READ.has(b.dataset.page); b.classList.toggle("done", on); b.lastChild.textContent = on ? "Read" : "Mark as read"; b.setAttribute("aria-pressed", String(on)); });
+// The menu shows how many pages each section holds.
+function paintCounts() {
+  document.querySelectorAll("#nav .nsec").forEach(g => { g.querySelector(".nsec-t small").textContent = g.querySelectorAll("a[data-id]").length; });
 }
 
 // ---------- glossary: terms in the text explain themselves on hover ----------
@@ -642,7 +580,7 @@ let OPEN = new Set();
 try { OPEN = new Set(JSON.parse(localStorage.getItem(NAV_KEY)) || []); } catch (e) {}
 const saveOpen = () => { try { localStorage.setItem(NAV_KEY, JSON.stringify([...OPEN])); } catch (e) {} };
 function buildNav() {
-  const link = p => `<a href="#${p.id}" data-id="${p.id}" data-read="${p.id}"><span>${esc(p.group && p.title === "Overview" ? p.group : p.title)}</span>${TICK}</a>`;
+  const link = p => `<a href="#${p.id}" data-id="${p.id}"><span>${esc(p.group && p.title === "Overview" ? p.group : p.title)}</span></a>`;
   const sections = [];
   for (const p of DATA.pages) {
     let s = sections.find(x => x.title === p.section);
@@ -654,13 +592,13 @@ function buildNav() {
     for (const p of s.pages) {
       const many = p.group && s.pages.filter(q => q.group === p.group).length > 1;
       if (many && p.group !== last) out += `<div class="sub">${esc(p.group)}</div>`;
-      last = p.group; out += many ? `<a href="#${p.id}" data-id="${p.id}" data-read="${p.id}"><span>${esc(p.title)}</span>${TICK}</a>` : link(p);
+      last = p.group; out += many ? `<a href="#${p.id}" data-id="${p.id}"><span>${esc(p.title)}</span></a>` : link(p);
     } return out; };
   $("#nav").innerHTML = `<div class="nav-label"><span>Sections</span><button type="button" id="foldAll">Open all</button></div>
     <a class="nhome" href="#home" data-id="home">${navIcon(HOME_ICON)}<span>Home</span></a>` +
     sections.map((s, i) => `<div class="nsec" data-sec="${esc(s.title)}">
       <button type="button" class="nsec-head" aria-expanded="false" aria-controls="ns${i}">${navIcon(SEC_ICON[s.title] || SEC_ICON.Reference)}
-        <span class="nsec-t"><span>${esc(s.title)}<small></small></span><span class="nbar"><i></i></span></span>${CHEV}</button>
+        <span class="nsec-t"><span>${esc(s.title)}<small></small></span></span>${CHEV}</button>
       <div class="nsec-body" id="ns${i}"><div><div class="nsec-list">${body(s)}</div></div></div></div>`).join("");
   $("#nav").addEventListener("click", e => {
     const h = e.target.closest(".nsec-head");
@@ -709,7 +647,6 @@ const svgIcon = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none
 
 function home() {
   const modules = new Set(DATA.pages.filter(p => p.group).map(p => p.group)).size;
-  const done = DATA.learn.filter(q => READ.has(q.to)).length, next = DATA.learn.find(q => !READ.has(q.to));
   const kinds = [["ready", "Runs today"], ["measured", "Measured"], ["planned", "Planned"], ["wait", "Waiting"], ["legal", "Legal"]].filter(([k]) => DATA.status.some(s => s.kind === k));
   return `
   <section class="hero" id="hero">
@@ -717,7 +654,7 @@ function home() {
       <span class="kicker">RoboCup@Home team · Hochschule Bonn-Rhein-Sieg</span>
       <h1>MAS Autonomous <em>Domestic Robotics</em></h1>
       <p class="lede">We are the research and development group for autonomous domestic robotics, building robots for competitive leagues and competitions.</p>
-      <div class="cta">${next ? `<a class="hbtn pri" href="#${next.to}">${done ? `Continue: ${esc(PAGE[next.to].title)}` : "Start the learning path"} <small>${done}/${DATA.learn.length}</small><span class="arr" aria-hidden="true">→</span></a>` : `<a class="hbtn pri" href="#learn-path">Learning path complete <span class="arr" aria-hidden="true">✓</span></a>`}<a class="hbtn ghost" href="#architecture">See the architecture</a></div>
+      <div class="cta">${DATA.learn.length ? `<a class="hbtn pri" href="#${DATA.learn[0].to}">Start reading <span class="arr" aria-hidden="true">→</span></a>` : ""}<a class="hbtn ghost" href="#architecture">See the architecture</a></div>
     </div>
     <div class="hero-art">
       <svg class="orbit" viewBox="0 0 340 340" aria-hidden="true"><circle cx="170" cy="150" r="118"/></svg>
@@ -728,7 +665,7 @@ function home() {
   </section>
 
   ${DATA.learn.length ? `<section class="section" id="learn-path">
-    <div class="section-head"><div><span class="kick">Your first week</span><h2>Learning path</h2><p>Read these in order. Tick a page off at its end; your progress stays in this browser.</p></div></div>
+    <div class="section-head"><div><span class="kick">Your first week</span><h2>Learning path</h2><p>New to the project? Read these eight pages in this order.</p></div></div>
     <div class="learn" id="learn"></div>
   </section>` : ""}
 
@@ -747,7 +684,7 @@ function home() {
 
   <section class="section" id="tracks">
     <div class="section-head"><div><span class="kick">One team, six tracks</span><h2>Tracks</h2><p>The b-it-bots@Home team works in six tracks. Each track owns its modules (lanes). Pick one, read its page, then its lane card.</p></div></div>
-    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${trackIcon(t, 20)}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="facts"><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></div></a>`).join("")}</div>
+    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}"><div class="top"><span class="bubble">${trackIcon(t, 20)}</span><h3>${esc(t.name)}</h3></div><p>${esc(t.mission)}</p><div class="facts"><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></div></a>`).join("")}</div>
   </section>
 
   <section class="section">
@@ -769,14 +706,11 @@ function home() {
 }
 
 function paintLearn(box) {
-  const L = DATA.learn, done = L.filter(q => READ.has(q.to)).length, next = L.find(q => !READ.has(q.to));
-  const C = 2 * Math.PI * 62, off = C * (1 - done / L.length);
-  box.innerHTML = `<div class="ring-box"><div class="ring"><svg viewBox="0 0 148 148"><circle class="bg" cx="74" cy="74" r="62"/><circle class="fg" cx="74" cy="74" r="62" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div><b>${done}/${L.length}</b><span>pages read</span></div></div>
-    ${next ? `<a class="btn" href="#${next.to}">${done ? "Continue with" : "Begin with"} ${esc(PAGE[next.to].title)} →</a>` : `<span class="btn ok">Path complete</span>`}</div>
-    <ol class="trail">${L.map((q, i) => `<li><a href="#${q.to}" class="${READ.has(q.to) ? "done" : ""}${next === q ? " next" : ""}"><span class="n">${READ.has(q.to) ? "✓" : i + 1}</span><span><b>${esc(PAGE[q.to].title)}</b><small>${esc(q.note)}</small></span><span class="go">${next === q ? "Next" : "Open"} →</span></a></li>`).join("")}</ol>`;
+  box.innerHTML = `<ol class="trail">${DATA.learn.map((q, i) => `<li><a href="#${q.to}"><span class="n">${i + 1}</span><span><b>${esc(PAGE[q.to].title)}</b><small>${esc(q.note)}</small></span><span class="go">Open →</span></a></li>`).join("")}</ol>`;
 }
 
 function mountHome() {
+  const learn = $("#learn"); if (learn) paintLearn(learn);
   const life = $("#life"), steps = [...life.querySelectorAll(".step")], fill = $(".fill", life);
   let cur = 0;
   function show(i) {
@@ -815,7 +749,6 @@ function docView(id) {
   const i = ORDER.indexOf(id), prev = ORDER[i - 1], next = ORDER[i + 1];
   const src = d.src.replace("https://github.com/b-it-bots/mas_domestic_robotics/blob/main/", "");
   return `<div class="doc-grid${md.includes('class="flow"') ? " wide" : ""}"><div class="doc-col"><span class="page-kick">${esc([p.section, p.group].filter(Boolean).join(" · "))}</span><article class="paper" id="art">${head}${marked.parse(md)}</article>
-    <div class="finish"><p><b>Done with ${esc(p.title)}?</b>Tick it off; the learning path and the menu remember it in this browser.</p><button type="button" class="mark" data-page="${id}" aria-pressed="false">${TICK}<span>Mark as read</span></button></div>
     <div class="pager">${prev ? `<a href="#${prev}"><small>← Previous · <kbd>[</kbd></small><b>${esc(PAGE[prev].title)}</b></a>` : "<span></span>"}${next ? `<a class="next" href="#${next}"><small>Next · <kbd>]</kbd> →</small><b>${esc(PAGE[next].title)}</b></a>` : ""}</div>
     <div class="doc-meta">Source: ${DATA.preview ? `<code>${esc(src)}</code> (not in the repository yet)` : `<a href="${d.src}">${esc(src)}</a>`}</div></div>
     <aside class="toc" id="toc" aria-label="On this page"></aside></div>`;
@@ -835,7 +768,6 @@ document.addEventListener("click", e => {
     const row = b.closest(".cb-row"); row.classList.toggle("all");
     b.textContent = row.classList.contains("all") ? "Show fewer" : `+${b.dataset.more} more`;
   }
-  const m = e.target.closest(".mark"); if (m) { const on = !READ.has(m.dataset.page); setRead(m.dataset.page, on); if (on) toast(`${PAGE[m.dataset.page].title} marked as read`); }
 });
 
 // Interactive flow diagrams (docs/kb/site/diagrams.yaml): parts on a grid, steps played in order.
@@ -928,9 +860,9 @@ function mountFlow(el, f) {
 let spy = null;
 function enhanceDoc(id) {
   const art = $("#art"), d = DATA.docs[id];
-  // Reading time and the read toggle, under the title.
+  // Reading time, under the title.
   const words = d.md.replace(/```[\s\S]*?```/g, " ").split(/\s+/).length, mins = Math.max(1, Math.round(words / 220));
-  const meta = `<div class="meta"><span>${svgIcon(`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`).replace(/20/g, "14")}${mins} min read</span><span>${(d.md.match(/^## /gm) || []).length} sections</span><button type="button" class="mark" data-page="${id}" aria-pressed="false">${TICK}<span>Mark as read</span></button></div>`;
+  const meta = `<div class="meta"><span>${svgIcon(`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`).replace(/20/g, "14")}${mins} min read</span><span>${(d.md.match(/^## /gm) || []).length} sections</span></div>`;
   const top = art.querySelector(".team-head") || art.querySelector("h1");
   if (top) top.insertAdjacentHTML("afterend", meta); else art.insertAdjacentHTML("afterbegin", meta);
   const bar = tagRow("Code", d.code) + tagRow("Tests", d.tests, "test");
@@ -987,13 +919,13 @@ function render() {
   $("#crumbs").innerHTML = cur === "home" ? `<b>Home</b>` : `<a href="#home">Home</a><span aria-hidden="true">/</span>` + trail.map(t => `<span>${esc(t)}</span><span aria-hidden="true">/</span>`).join("") + `<b>${esc(p.title)}</b>`;
   document.querySelectorAll("#nav .nsec").forEach(x => { const here = !!p && x.dataset.sec === p.section; x.classList.toggle("here", here); if (here && !x.classList.contains("open")) { setOpen(x, true); saveOpen(); } });
   paintFoldAll();
-  if (DATA.preview) { $("#ghLink").hidden = true; $("#sideFoot").textContent = "Preview. Not in the repository yet. Your reading progress stays in this browser."; }
+  if (DATA.preview) { $("#ghLink").hidden = true; $("#sideFoot").textContent = "Preview. Not in the repository yet."; }
   $("#ghLink").href = cur === "home" ? "https://github.com/b-it-bots/mas_domestic_robotics/tree/main/docs/kb" : DATA.docs[cur].src;
   document.querySelectorAll("#nav a").forEach(a => { const on = a.dataset.id === cur; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const onLink = $("#nav a.on"); if (onLink) setTimeout(() => { const r = onLink.getBoundingClientRect(), sd = $("#side"); if (r.bottom > innerHeight - 20 || r.top < 0) sd.scrollTop += r.top - innerHeight / 2; }, 340);
   $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false");
   document.title = (cur === "home" ? "" : p.title + " · ") + "b-it-bots@Home Knowledge Base";
-  window.scrollTo(0, 0); hideTip(); paintProgress(); onScroll();
+  window.scrollTo(0, 0); hideTip(); paintCounts(); onScroll();
   // A hash that names a part of the home page (#learn-path, #tracks) scrolls to it.
   if (cur === "home" && id && id !== "home") { const el = document.getElementById(id); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth" })); }
 }
