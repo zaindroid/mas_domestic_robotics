@@ -3,6 +3,9 @@
 Four rules shape the code, so it runs on any robot and stays understandable for the next students.
 Three more keep the repository clean.
 
+> **Status: proposal.** There is no CI yet, so today the lane owner checks these rules in review.
+> Setting up CI that checks them automatically is one of the Infra track's first tasks.
+
 ## One owner per file
 
 <div class="rule-fig" data-fig="owner"></div>
@@ -21,7 +24,7 @@ anyone may propose a change by pull request.
 <div class="rule-fig" data-fig="core"></div>
 
 Nothing under `core/` imports ROS or a robot package. Code that talks to a particular robot lives in
-that robot's profile. CI refuses a change that breaks this.
+that robot's profile. Reviewers check this by hand until CI does it (see below).
 
 **Do:** move the robot through the `Base` interface from `core/interfaces`.
 
