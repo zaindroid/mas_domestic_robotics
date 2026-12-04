@@ -8,12 +8,12 @@ pages:
 - {id: evaluating, title: Evaluating changes, file: evaluating-changes.md, section: Workflow}
 - {id: benchmarks, title: Benchmarks, file: benchmarks.md, section: Workflow}
 - {id: agents, title: Coding agents, file: agents.md, section: Workflow}
-- {id: team-perception, title: Perception, file: teams/perception.md, section: Tracks}
-- {id: team-manipulation, title: Manipulation, file: teams/manipulation.md, section: Tracks}
-- {id: team-navigation, title: Navigation, file: teams/navigation.md, section: Tracks}
-- {id: team-hri, title: HRI, file: teams/hri.md, section: Tracks}
-- {id: team-task, title: Task, file: teams/task.md, section: Tracks}
-- {id: team-infra, title: Infra, file: teams/infra.md, section: Tracks}
+- {id: track-perception, title: Perception, file: tracks/perception.md, section: Tracks}
+- {id: track-manipulation, title: Manipulation, file: tracks/manipulation.md, section: Tracks}
+- {id: track-navigation, title: Navigation, file: tracks/navigation.md, section: Tracks}
+- {id: track-hri, title: HRI, file: tracks/hri.md, section: Tracks}
+- {id: track-task, title: Task, file: tracks/task.md, section: Tracks}
+- {id: track-infra, title: Infra, file: tracks/infra.md, section: Tracks}
 - {id: robots, title: Supported robots, file: robots/README.md, section: Robots}
 - {id: robot-hsr, title: Toyota HSR, file: robots/hsr.md, section: Robots}
 - {id: robot-sim, title: Simulation, file: robots/sim.md, section: Robots}
@@ -21,32 +21,32 @@ pages:
 - {id: glossary, title: Glossary, file: glossary.md, section: Reference}
 
 teams:
-- id: team-perception
+- id: track-perception
   name: Perception
   mission: Objects, surfaces and people from camera and depth data.
   lanes: [perception]
   measure: detection mAP on the recorded object set
-- id: team-manipulation
+- id: track-manipulation
   name: Manipulation
   mission: Pick, place, hand over, pour, open doors and drawers.
   lanes: [manipulation]
   measure: grasp success out of 20
-- id: team-navigation
+- id: track-navigation
   name: Navigation
   mission: Go to places, pass doors, follow and guide people.
   lanes: [navigation]
   measure: named-goal success out of 20
-- id: team-hri
+- id: track-hri
   name: HRI
   mission: Speech, dialogue and recognising people.
   lanes: [hri]
   measure: word error rate on recorded commands
-- id: team-task
+- id: track-task
   name: Task
   mission: Behaviour trees, command planning and the RoboCup tests.
   lanes: [tasks]
   measure: GPSR commands understood
-- id: team-infra
+- id: track-infra
   name: Infra
   mission: Interfaces, ROS 1 and ROS 2 transports, robot profiles, install and CI.
   lanes: [interfaces, transport, robot-profiles, tooling]

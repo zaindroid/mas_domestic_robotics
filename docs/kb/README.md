@@ -29,12 +29,12 @@ writing a profile for it, not by changing the core.
 
 | Track | Owns (lanes) | Page |
 |---|---|---|
-| Perception | object, plane and person perception | [teams/perception.md](teams/perception.md) |
-| Manipulation | grasping, placing, handover, furniture | [teams/manipulation.md](teams/manipulation.md) |
-| Navigation | mapping, localisation, moving, following | [teams/navigation.md](teams/navigation.md) |
-| HRI | speech, dialogue, people | [teams/hri.md](teams/hri.md) |
-| Task | behaviour trees and the RoboCup tests | [teams/task.md](teams/task.md) |
-| Infra | interfaces, transports, robot profiles, install, CI | [teams/infra.md](teams/infra.md) |
+| Perception | object, plane and person perception | [tracks/perception.md](tracks/perception.md) |
+| Manipulation | grasping, placing, handover, furniture | [tracks/manipulation.md](tracks/manipulation.md) |
+| Navigation | mapping, localisation, moving, following | [tracks/navigation.md](tracks/navigation.md) |
+| HRI | speech, dialogue, people | [tracks/hri.md](tracks/hri.md) |
+| Task | behaviour trees and the RoboCup tests | [tracks/task.md](tracks/task.md) |
+| Infra | interfaces, transports, robot profiles, install, CI | [tracks/infra.md](tracks/infra.md) |
 
 A **lane** is a module with one owner, its own tests and a written interface. The team works in these tracks; they are not separate teams. Pick a track, read
 its page, then read the lane card of the module you want to work on.
@@ -53,7 +53,7 @@ RoboCup@Home 2026 has one league and all teams run the same tests: General Purpo
 (GPSR), the Pick and Place Challenge, the Human Robot Interaction Challenge, Restaurant and the
 Final. The rulebook is at
 [github.com/RoboCupAtHome/RuleBook](https://github.com/RoboCupAtHome/RuleBook). Each test and the
-skills it needs are listed on the [Task track page](teams/task.md).
+skills it needs are listed on the [Task track page](tracks/task.md).
 
 ## Where things are
 

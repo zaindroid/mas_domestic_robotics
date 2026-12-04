@@ -736,7 +736,7 @@ function home() {
     </div>
   </section>
 
-  <section class="section" id="teams">
+  <section class="section" id="tracks">
     <div class="section-head"><div><span class="kick">One team, six tracks</span><h2>Tracks</h2><p>The b-it-bots@Home team works in six tracks. Each track owns its modules (lanes). Pick one, read its page, then its lane card.</p></div></div>
     <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}" data-read="${t.id}"><div class="top"><span class="bubble">${esc(t.name[0])}</span><h3>${esc(t.name)}</h3>${TICK}</div><p>${esc(t.mission)}</p><div class="chips">${t.lanes.map(l => `<span class="chip">${esc(l)}</span>`).join("")}</div><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></a>`).join("")}</div>
   </section>
@@ -985,7 +985,7 @@ function render() {
   $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false");
   document.title = (cur === "home" ? "" : p.title + " · ") + "b-it-bots@Home Knowledge Base";
   window.scrollTo(0, 0); hideTip(); paintProgress(); onScroll();
-  // A hash that names a part of the home page (#learn-path, #teams) scrolls to it.
+  // A hash that names a part of the home page (#learn-path, #tracks) scrolls to it.
   if (cur === "home" && id && id !== "home") { const el = document.getElementById(id); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth" })); }
 }
 

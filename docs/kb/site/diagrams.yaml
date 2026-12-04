@@ -53,28 +53,28 @@ architecture:
     col: 2
     row: 0
     about: One shared service for detections, surfaces and person tracks.
-    pages: [m-perception, team-perception]
+    pages: [m-perception, track-perception]
   - id: navigation
     title: Navigation
     sub: go to, follow, guide
     col: 2
     row: 1
     about: Named places, doors, following and guiding, on top of the robot's own planner.
-    pages: [m-navigation, team-navigation]
+    pages: [m-navigation, track-navigation]
   - id: manipulation
     title: Manipulation
     sub: pick, place, open
     col: 2
     row: 2
     about: Grasp planning and arm skills, with a reason for every failure.
-    pages: [m-manipulation, team-manipulation]
+    pages: [m-manipulation, track-manipulation]
   - id: hri
     title: HRI
     sub: listen, say, ask
     col: 2
     row: 3
     about: Speech in and out, dialogue, and people memory for one run.
-    pages: [m-hri, team-hri]
+    pages: [m-hri, track-hri]
   - id: skills
     title: Skill registry
     sub: name, arguments, needs
@@ -88,7 +88,7 @@ architecture:
     col: 3
     row: 2
     about: One tree per RoboCup test, with a recovery branch for every skill.
-    pages: [m-tasks, team-task]
+    pages: [m-tasks, track-task]
   - id: planner
     title: Planner
     sub: plan, then validate
@@ -134,7 +134,7 @@ gpsr:
     col: 0
     row: 0
     about: A person in the arena. In GPSR the command is reworded each time, so the robot cannot rely on fixed sentences.
-    pages: [team-task]
+    pages: [track-task]
   - id: listen
     title: listen
     sub: speech to text
