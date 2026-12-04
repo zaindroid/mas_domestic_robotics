@@ -424,6 +424,52 @@ dfn.gl:hover, dfn.gl:focus-visible { color: var(--brand); }
 .hint { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
 
 
+/* ---------- figures: a robot with the parts a track uses lit up, and minimal flow diagrams ---------- */
+.fig-card { margin: 0 0 22px; padding: 18px 18px 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line-2); }
+.fig-card figcaption { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.fig-card figcaption b { color: var(--brand); font-weight: 600; }
+.fig { display: block; width: 100%; height: auto; overflow: visible; }
+.fig .b { fill: var(--card); stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: 1.6; }
+.fig .hl { fill: var(--brand-2); stroke: var(--brand-2); stroke-width: 1.6; }
+.fig .limb { fill: none; stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.fig .limb.on { stroke: var(--brand-2); }
+.fig .thin { fill: none; stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+.fig .thin.on { stroke: var(--brand-2); stroke-width: 2; }
+.fig .obj { fill: var(--panel); stroke: color-mix(in srgb, var(--ink-2) 45%, transparent); stroke-width: 1.4; }
+.fig .floor { stroke: var(--line); stroke-width: 1.6; }
+.fig .panel { fill: var(--tint); stroke: var(--line); stroke-width: 1.2; }
+.fig .cone { fill: var(--brand-2); opacity: .14; }
+.fig .ray { stroke: var(--brand-2); stroke-width: 1.6; fill: none; stroke-linecap: round; opacity: .75; }
+.fig .dash { stroke: var(--brand-2); stroke-width: 2; fill: none; stroke-dasharray: 5 5; stroke-linecap: round; }
+.fig .lab { font: 600 11px var(--body); fill: var(--brand); }
+.fig .lab-s { font: 500 10px var(--body); fill: var(--ink-2); }
+.fig .lead { stroke: var(--brand); stroke-width: 1; opacity: .5; }
+.fig .bub { fill: var(--card); stroke: var(--brand-2); stroke-width: 1.6; }
+.fig .bub-t { font: 600 11.5px var(--body); fill: var(--brand); }
+.fig .bub-on { fill: var(--brand-2); }
+.fig .bub-on-t { font: 600 11.5px var(--body); fill: #ffffff; }
+.fig .pill { fill: var(--brand-soft); stroke: var(--brand-tint); stroke-width: 1.2; }
+.fig .pill-t { font: 600 11px var(--body); fill: var(--brand); }
+.fig .num { fill: var(--brand-2); }
+.fig .num-t { font: 700 10px var(--body); fill: #ffffff; }
+.fig .pulse { animation: figpulse 2.6s ease-in-out infinite; }
+@keyframes figpulse { 50% { opacity: .35; } }
+.fig .march { animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -20; } }
+.fig .reach { transform-box: view-box; transform-origin: 104px 102px; animation: reach 5s ease-in-out infinite; }
+@keyframes reach { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+.team .fig { margin: 4px -6px 2px; }
+.team .fig .lab, .team .fig .lab-s, .team .fig .lead { display: none; }
+.fig-card .fig { max-height: 300px; }
+/* minimal flow: boxes and arrows, wraps on small screens */
+.flowfig { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+.ff-col { display: flex; flex-direction: column; gap: 6px; }
+.ff-n { display: block; padding: 9px 14px; border-radius: 10px; background: var(--tint); border: 1px solid var(--line-2); font-size: 14px; font-weight: 500; color: var(--ink); text-align: center; white-space: nowrap; }
+.ff-col.key .ff-n { background: var(--navy); border-color: var(--navy); color: #ffffff; font-weight: 600; }
+.ff-col.end .ff-n { background: var(--brand-soft); border-color: var(--brand-tint); color: var(--brand); font-weight: 600; }
+.ff-arr { color: var(--brand-2); font-size: 18px; line-height: 1; padding: 0 2px; }
+.fig-kind { display: block; margin-bottom: 10px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1200px) { .doc-grid, .doc-grid.wide { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 @media (max-width: 1080px) {
@@ -501,6 +547,109 @@ const TRACK_ICON = {
   "track-infra": `<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>`,
 };
 const trackIcon = (t, px) => `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRACK_ICON[t.id] || ""}</svg>`;
+// ---------- figures ----------
+// One drawing of a domestic robot (side view). Each track lights up the parts it uses.
+function robotSVG(on, reach) {
+  const c = k => on.includes(k) ? "hl" : "b", l = k => on.includes(k) ? " on" : "";
+  const arm = reach
+    ? `<g class="reach"><path class="limb${l("arm")}" d="M104 102 L150 118 L202 112"/><path class="thin${l("arm")}" d="M202 112 L212 104 M202 112 L212 120" style="stroke-width:3"/></g>`
+    : `<path class="limb${l("arm")}" d="M104 102 L114 132 L128 142"/><path class="thin${l("arm")}" d="M128 142 L138 138 M128 142 L134 150" style="stroke-width:3"/>`;
+  return `<line class="floor" x1="8" y1="196" x2="352" y2="196"/>
+    <rect class="b" x="80" y="90" width="24" height="62" rx="6"/>
+    <rect class="b" x="44" y="150" width="96" height="32" rx="10"/>
+    ${[56, 72, 88, 104].map(x => `<circle class="${c("sonar")}" cx="${x}" cy="172" r="2.8"/>`).join("")}
+    <rect class="${c("lidar")}" x="136" y="159" width="12" height="9" rx="2"/>
+    <circle class="${c("wheels")}" cx="64" cy="185" r="10"/><circle class="${c("wheels")}" cx="120" cy="185" r="10"/>
+    <rect class="b" x="66" y="52" width="50" height="36" rx="11"/>
+    <rect class="${c("camera")}" x="110" y="60" width="13" height="16" rx="3"/>
+    <line class="thin${l("mic")}" x1="82" y1="52" x2="82" y2="44"/><circle class="${c("mic")}" cx="82" cy="40" r="3.6"/>
+    <path class="thin${l("speaker")}" d="M72 68 v10 M77 66 v14 M82 68 v10"/>
+    ${arm}`;
+}
+const lab = (x, y, t, a = "middle", cls = "lab") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const lead = (x1, y1, x2, y2) => `<line class="lead" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const table = (x, w, top) => `<rect class="obj" x="${x}" y="${top}" width="${w}" height="6" rx="2"/><line class="thin" x1="${x + 8}" y1="${top + 6}" x2="${x + 8}" y2="196"/><line class="thin" x1="${x + w - 8}" y1="${top + 6}" x2="${x + w - 8}" y2="196"/>`;
+const ARROW = `<defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#009fe3"/></marker></defs>`;
+const SCENES = {
+  "track-perception": {
+    cap: "<b>Perception</b> uses the depth camera, the lidar and the sonar to find objects, surfaces and people.",
+    svg: () => `${robotSVG(["camera", "lidar", "sonar"])}
+      <polygon class="cone pulse" points="123,68 326,84 326,150"/>
+      ${table(214, 110, 132)}
+      <rect class="obj" x="240" y="112" width="16" height="20" rx="2"/><rect class="obj" x="285" y="96" width="11" height="36" rx="3"/>
+      <rect x="235" y="106" width="26" height="31" rx="3" fill="none" stroke="#009fe3" stroke-width="1.6" stroke-dasharray="4 3"/>${lab(248, 100, "cup")}
+      <g class="pulse"><line class="ray" x1="148" y1="164" x2="222" y2="182"/><line class="ray" x1="148" y1="164" x2="316" y2="188"/><line class="ray" x1="148" y1="164" x2="214" y2="140"/></g>
+      <path class="ray" d="M146 176 q6 5 0 11 M152 172 q10 9 0 19"/>
+      ${lab(158, 34, "Depth camera")}${lead(140, 38, 118, 58)}
+      ${lab(150, 214, "Lidar")}${lab(26, 176, "Sonar", "middle")}`,
+  },
+  "track-navigation": {
+    cap: "<b>Navigation</b> uses the lidar, the sonar and the wheels to know where the robot is, plan a path and drive it.",
+    svg: () => `${robotSVG(["lidar", "wheels", "sonar"])}
+      <g class="pulse"><line class="ray" x1="148" y1="164" x2="186" y2="150"/><line class="ray" x1="148" y1="164" x2="188" y2="166"/><line class="ray" x1="148" y1="164" x2="186" y2="182"/></g>
+      <rect class="panel" x="196" y="20" width="152" height="158" rx="14"/>
+      <path class="thin" d="M208 32 H336 V166 H208 Z"/><rect class="obj" x="252" y="86" width="38" height="30" rx="3"/>
+      <g class="pulse"><line class="ray" x1="222" y1="150" x2="208" y2="118"/><line class="ray" x1="222" y1="150" x2="252" y2="112"/><line class="ray" x1="222" y1="150" x2="270" y2="166"/></g>
+      <path class="dash march" d="M222 150 C 232 124, 236 72, 280 66 S 318 56, 322 50"/>
+      <circle class="hl" cx="222" cy="150" r="6"/>
+      <line class="thin on" x1="322" y1="54" x2="322" y2="36"/><path d="M322 36 l12 5 l-12 5 z" fill="#009fe3"/>
+      ${lab(272, 194, "Map and planned path", "middle", "lab-s")}
+      ${lab(150, 214, "Lidar")}${lab(92, 214, "Wheels")}${lab(26, 176, "Sonar")}`,
+  },
+  "track-manipulation": {
+    cap: "<b>Manipulation</b> moves the arm and gripper to pick something up and place it somewhere else.",
+    svg: () => `${ARROW}${robotSVG(["arm"], true)}
+      ${table(190, 86, 124)}
+      <rect class="obj" x="208" y="106" width="14" height="18" rx="2"/>
+      <path d="M300 196 V62 M300 92 H348 M300 132 H348" class="thin"/>
+      <rect x="318" y="74" width="14" height="18" rx="2" fill="none" stroke="#009fe3" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <path class="dash march" d="M215 100 Q 262 30 314 70" marker-end="url(#fa)"/>
+      ${lab(150, 146, "Arm and gripper")}${lab(233, 146, "pick", "middle", "lab-s")}${lab(325, 112, "place", "middle", "lab-s")}`,
+  },
+  "track-hri": {
+    cap: "<b>HRI</b> listens with the microphone, answers through the speaker and uses the camera to see who is talking.",
+    svg: () => `${robotSVG(["mic", "speaker", "camera"])}
+      <circle class="obj" cx="300" cy="96" r="12"/><path class="limb" style="stroke-width:5" d="M300 110 V152 M300 152 L290 194 M300 152 L310 194 M300 120 L286 142 M300 120 L314 142"/>
+      <rect class="bub" x="214" y="34" width="120" height="30" rx="15"/>${lab(274, 53, "Bring me a cup", "middle", "bub-t")}<path class="bub" d="M286 64 l6 10 l4 -10" style="stroke-linejoin:round"/>
+      <rect class="bub-on" x="134" y="98" width="88" height="28" rx="14"/>${lab(178, 116, "Which cup?", "middle", "bub-on-t")}
+      <path class="ray pulse" d="M90 36 q6 4 0 10 M96 32 q10 8 0 18"/>
+      ${lab(82, 22, "Microphone")}${lab(62, 76, "Speaker", "end")}${lab(146, 64, "Camera", "start")}`,
+  },
+  "track-task": {
+    cap: "<b>Task</b> turns a command into skills in order, and runs them one after another.",
+    svg: () => `${ARROW}${robotSVG(["mic", "wheels", "camera", "arm"])}
+      ${["listen", "go to the kitchen", "find the cup", "pick it up", "bring it back"].map((t, i) => `<g transform="translate(198 ${20 + i * 36})"><rect class="pill" width="150" height="26" rx="13"/><circle class="num" cx="13" cy="13" r="9"/>${lab(13, 16.5, i + 1, "middle", "num-t")}${lab(30, 17, t, "start", "pill-t")}</g>${i < 4 ? `<line class="thin on" x1="211" y1="${46 + i * 36}" x2="211" y2="${56 + i * 36}" marker-end="url(#fa)"/>` : ""}`).join("")}`,
+  },
+  "track-infra": {
+    cap: "<b>Infra</b> connects each robot's hardware, through its robot profile, to the same interfaces and core.",
+    svg: () => `${ARROW}${robotSVG(["camera", "lidar", "sonar", "wheels", "arm", "mic", "speaker"])}
+      ${[["Robot profile", "HSR · simulation · yours"], ["Interfaces", "base · arm · camera · speech"], ["Core", "skills and tasks"]].map(([a, b], i) => `<g transform="translate(200 ${18 + i * 60})"><rect class="${i === 2 ? "bub-on" : "pill"}" width="148" height="42" rx="10"/>${lab(74, 18, a, "middle", i === 2 ? "bub-on-t" : "pill-t")}${lab(74, 32, b, "middle", i === 2 ? "bub-on-t" : "lab-s")}</g>${i < 2 ? `<line class="thin on" x1="274" y1="${60 + i * 60}" x2="274" y2="${76 + i * 60}" marker-end="url(#fa)"/>` : ""}`).join("")}
+      <path class="dash" d="M150 120 C 172 110, 180 44, 198 40"/>`,
+  },
+};
+const sceneSVG = id => SCENES[id] ? `<svg class="fig" viewBox="0 0 360 220" role="img" aria-label="${SCENES[id].cap.replace(/<[^>]+>/g, "")}">${SCENES[id].svg()}</svg>` : "";
+// Minimal flow diagrams: columns of boxes joined by arrows.
+const flow = cols => `<div class="flowfig">${cols.map((c, i) => `<div class="ff-col${c.key ? " key" : ""}${i === cols.length - 1 ? " end" : ""}">${c.n.map(n => `<span class="ff-n">${esc(n)}</span>`).join("")}</div>`).join(`<span class="ff-arr" aria-hidden="true">→</span>`)}</div>`;
+const FLOWS = {
+  "track-perception": { cap: "Sensors in, things the robot can act on out.", cols: [{ n: ["Depth camera", "Lidar", "Sonar"] }, { n: ["Perception"], key: 1 }, { n: ["Objects", "Surfaces", "People"] }, { n: ["Skills: find, pick"] }] },
+  "track-navigation": { cap: "Where am I, how do I get there, drive.", cols: [{ n: ["Lidar", "Sonar", "Wheel odometry"] }, { n: ["Map and position"], key: 1 }, { n: ["Path planner"] }, { n: ["Wheels: drive"] }] },
+  "track-manipulation": { cap: "From where the object is to the object in the hand.", cols: [{ n: ["Object pose"] }, { n: ["Grasp planning"], key: 1 }, { n: ["Arm and gripper"] }, { n: ["Picked", "Placed"] }] },
+  "track-hri": { cap: "Hear, understand, answer.", cols: [{ n: ["Microphone"] }, { n: ["Speech to text"] }, { n: ["Dialogue"], key: 1 }, { n: ["Speaker: reply"] }] },
+  "track-task": { cap: "A command becomes skills in order.", cols: [{ n: ["Spoken command"] }, { n: ["Plan"], key: 1 }, { n: ["Skills in order"] }, { n: ["Task done"] }] },
+  "track-infra": { cap: "Any robot, the same core.", cols: [{ n: ["Robot hardware"] }, { n: ["Robot profile"], key: 1 }, { n: ["Interfaces"] }, { n: ["Core: skills and tasks"] }] },
+  "start": { cap: "What we build: robot-independent code on top of a small robot profile.", cols: [{ n: ["Robot profile"] }, { n: ["Transport: ROS 1 or ROS 2"] }, { n: ["Core interfaces"], key: 1 }, { n: ["Skills", "Tasks"] }] },
+  "how-we-work": { cap: "How a change reaches the robot.", cols: () => [{ n: DATA.life.slice(0, 2).map(s => s.name) }, ...DATA.life.slice(2).map((s, i, a) => ({ n: [s.name], key: s.name === "Main" ? 1 : 0 }))] },
+  "robots": { cap: "Every robot plugs into the same core through its profile.", cols: [{ n: ["Toyota HSR", "Simulation", "Your robot"] }, { n: ["Robot profile"], key: 1 }, { n: ["Same core, same skills"] }] },
+  "evaluating": { cap: "A change is kept only if it does not make the numbers worse.", cols: [{ n: ["Your change"] }, { n: ["Benchmarks on main and on your branch"], key: 1 }, { n: ["Better or equal: merge", "Worse: back to the branch"] }] },
+};
+function figuresFor(id) {
+  let out = "";
+  if (SCENES[id]) out += `<figure class="fig-card"><span class="fig-kind">Illustration</span>${sceneSVG(id)}<figcaption>${SCENES[id].cap}</figcaption></figure>`;
+  const f = FLOWS[id];
+  if (f) { const cols = typeof f.cols === "function" ? f.cols() : f.cols; out += `<figure class="fig-card"><span class="fig-kind">Flow</span>${flow(cols)}<figcaption>${esc(f.cap)}</figcaption></figure>`; }
+  return out;
+}
+
 const TEAM = Object.fromEntries(DATA.teams.map(t => [t.id, t]));
 const PAGE = Object.fromEntries(DATA.pages.map(p => [p.id, p]));
 const ORDER = DATA.pages.map(p => p.id);
@@ -524,7 +673,7 @@ const GLOSS_BY = Object.fromEntries(GLOSS.map(g => [g.term.toLowerCase(), g]));
 function glossify(art) {
   if (!GLOSS_RE) return;
   const used = new Set();
-  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .fig-card, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
   for (let node of nodes) {
     GLOSS_RE.lastIndex = 0; let m;
@@ -684,7 +833,7 @@ function home() {
 
   <section class="section" id="tracks">
     <div class="section-head"><div><span class="kick">One team, six tracks</span><h2>Tracks</h2><p>The b-it-bots@Home team works in six tracks. Each track owns its modules (lanes). Pick one, read its page, then its lane card.</p></div></div>
-    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}"><div class="top"><span class="bubble">${trackIcon(t, 20)}</span><h3>${esc(t.name)}</h3></div><p>${esc(t.mission)}</p><div class="facts"><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></div></a>`).join("")}</div>
+    <div class="teams">${DATA.teams.map(t => `<a class="team" href="#${t.id}"><div class="top"><span class="bubble">${trackIcon(t, 20)}</span><h3>${esc(t.name)}</h3></div>${sceneSVG(t.id)}<p>${esc(t.mission)}</p><div class="facts"><div class="measure"><span>Measured by</span><b>${esc(t.measure)}</b></div></div></a>`).join("")}</div>
   </section>
 
   <section class="section">
@@ -865,6 +1014,7 @@ function enhanceDoc(id) {
   const meta = `<div class="meta"><span>${svgIcon(`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`).replace(/20/g, "14")}${mins} min read</span><span>${(d.md.match(/^## /gm) || []).length} sections</span></div>`;
   const top = art.querySelector(".team-head") || art.querySelector("h1");
   if (top) top.insertAdjacentHTML("afterend", meta); else art.insertAdjacentHTML("afterbegin", meta);
+  art.querySelector(".meta").insertAdjacentHTML("afterend", figuresFor(id));
   const bar = tagRow("Code", d.code) + tagRow("Tests", d.tests, "test");
   if (bar) $(".meta", art).insertAdjacentHTML("afterend", `<div class="codebar">${bar}</div>`);
   // Code spans that name a file or folder in the repository become GitHub links.
