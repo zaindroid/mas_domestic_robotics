@@ -2,7 +2,7 @@
 """Build the knowledge base site: one self-contained HTML page from docs/kb.
 
 The pages are the Markdown files in docs/kb plus the lane cards that docs/kb/site/home.yaml lists;
-the home page's tracks, status and workflow come from home.yaml too; the layout is
+the home page's tracks and workflow, and the status page's board, come from home.yaml too; the layout is
 docs/kb/site/template.html. Links between pages on the site become in-page links; links to other
 files in the repository become GitHub links. Interactive diagrams come from
 docs/kb/site/diagrams.yaml. Every page id and code path is checked at build time.

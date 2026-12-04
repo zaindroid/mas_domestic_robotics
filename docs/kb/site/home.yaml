@@ -19,6 +19,7 @@ pages:
 - {id: robot-sim, title: Simulation, file: robots/sim.md, section: Robots}
 - {id: robot-add, title: Add your robot, file: robots/add-your-robot.md, section: Robots}
 - {id: glossary, title: Glossary, file: glossary.md, section: Reference}
+- {id: status, title: Project status, file: status.md, section: Reference}
 
 teams:
 - id: track-perception

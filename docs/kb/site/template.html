@@ -673,7 +673,7 @@ const GLOSS_BY = Object.fromEntries(GLOSS.map(g => [g.term.toLowerCase(), g]));
 function glossify(art) {
   if (!GLOSS_RE) return;
   const used = new Set();
-  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .fig-card, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("code, pre, a, h1, h2, h3, h4, dfn, .fig-card, .status-board, .flow-wrap, .codebar, .team-head, .meta, th") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
   for (let node of nodes) {
     GLOSS_RE.lastIndex = 0; let m;
@@ -796,7 +796,6 @@ const svgIcon = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none
 
 function home() {
   const modules = new Set(DATA.pages.filter(p => p.group).map(p => p.group)).size;
-  const kinds = [["ready", "Runs today"], ["measured", "Measured"], ["planned", "Planned"], ["wait", "Waiting"], ["legal", "Legal"]].filter(([k]) => DATA.status.some(s => s.kind === k));
   return `
   <section class="hero" id="hero">
     <div>
@@ -837,13 +836,6 @@ function home() {
   </section>
 
   <section class="section">
-    <div class="section-head"><div><span class="kick">As of 2026-12-04</span><h2>Status</h2><p>What runs on the robot today and what this layout adds. Filter by state.</p></div></div>
-    <div class="split">${kinds.map(([k]) => `<i class="${k}" style="flex-grow:${DATA.status.filter(s => s.kind === k).length};background:var(--c)"></i>`).join("")}</div>
-    <div class="legend" id="legend">${kinds.map(([k, l]) => `<button type="button" class="${k}" data-k="${k}" aria-pressed="false"><span style="color:var(--ink)">${l} · ${DATA.status.filter(s => s.kind === k).length}</span></button>`).join("")}</div>
-    <div class="board">${DATA.status.map(s => `<div class="row" data-k="${s.kind}"><b>${esc(s.what)}</b><span class="state ${s.kind}">${esc(s.label)}</span><span>${esc(s.note)}</span></div>`).join("")}</div>
-  </section>
-
-  <section class="section">
     <div class="section-head"><div><span class="kick">House rules</span><h2>Working rules</h2></div></div>
     <div class="principles">
       <div class="principle"><span class="bubble">${svgIcon(`<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`)}</span><div><b>One owner per file</b><span>Every file belongs to one lane (<code>lanes.yaml</code>). The lane owner reviews; anyone may propose a change by pull request.</span></div></div>
@@ -872,12 +864,6 @@ function mountHome() {
   }
   life.addEventListener("click", e => { const s = e.target.closest(".step"); if (s) show(+s.dataset.i); const d = e.target.closest("[data-d]"); if (d) show(cur + +d.dataset.d); });
   show(0); addEventListener("resize", () => life.isConnected && show(cur));
-  $("#legend").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    const on = b.getAttribute("aria-pressed") !== "true";
-    $("#legend").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(on && x === b)));
-    document.querySelectorAll(".board .row").forEach(r => { r.hidden = on && r.dataset.k !== b.dataset.k; });
-  });
   // The robot looks at the pointer.
   const eyes = $("#eyes"), bot = $("#bot");
   if (eyes && !REDUCE) {
@@ -1007,14 +993,33 @@ function mountFlow(el, f) {
 }
 
 let spy = null;
+// The status board: only on the Project status page, for maintainers.
+function statusBoard() {
+  const kinds = [["ready", "Runs today"], ["measured", "Measured"], ["planned", "Planned"], ["wait", "Waiting"], ["legal", "Legal"]].filter(([k]) => DATA.status.some(s => s.kind === k));
+  return `<div class="status-board">
+    <div class="split">${kinds.map(([k]) => `<i class="${k}" style="flex-grow:${DATA.status.filter(s => s.kind === k).length};background:var(--c)"></i>`).join("")}</div>
+    <div class="legend" id="legend">${kinds.map(([k, l]) => `<button type="button" class="${k}" data-k="${k}" aria-pressed="false"><span style="color:var(--ink)">${l} · ${DATA.status.filter(s => s.kind === k).length}</span></button>`).join("")}</div>
+    <div class="board">${DATA.status.map(s => `<div class="row" data-k="${s.kind}"><b>${esc(s.what)}</b><span class="state ${s.kind}">${esc(s.label)}</span><span>${esc(s.note)}</span></div>`).join("")}</div>
+</div>`;
+}
+function mountStatus() {
+  $("#legend").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const on = b.getAttribute("aria-pressed") !== "true";
+    $("#legend").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(on && x === b)));
+    document.querySelectorAll(".board .row").forEach(r => { r.hidden = on && r.dataset.k !== b.dataset.k; });
+  });
+}
+
 function enhanceDoc(id) {
   const art = $("#art"), d = DATA.docs[id];
   // Reading time, under the title.
   const words = d.md.replace(/```[\s\S]*?```/g, " ").split(/\s+/).length, mins = Math.max(1, Math.round(words / 220));
-  const meta = `<div class="meta"><span>${svgIcon(`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`).replace(/20/g, "14")}${mins} min read</span><span>${(d.md.match(/^## /gm) || []).length} sections</span></div>`;
+  const meta = `<div class="meta"><span>${svgIcon(`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`).replace(/20/g, "14")}${mins} min read</span>${(d.md.match(/^## /gm) || []).length ? `<span>${(d.md.match(/^## /gm) || []).length} sections</span>` : ""}</div>`;
   const top = art.querySelector(".team-head") || art.querySelector("h1");
   if (top) top.insertAdjacentHTML("afterend", meta); else art.insertAdjacentHTML("afterbegin", meta);
   art.querySelector(".meta").insertAdjacentHTML("afterend", figuresFor(id));
+  if (id === "status") { art.insertAdjacentHTML("beforeend", statusBoard()); mountStatus(); }
   const bar = tagRow("Code", d.code) + tagRow("Tests", d.tests, "test");
   if (bar) $(".meta", art).insertAdjacentHTML("afterend", `<div class="codebar">${bar}</div>`);
   // Code spans that name a file or folder in the repository become GitHub links.

@@ -4,7 +4,7 @@ Start here. This site explains how the team's domestic robotics code is organise
 it on a robot, how work moves from an idea onto the robot, and how a change is judged.
 
 > **Status: proposal.** This describes the target layout of `mas_domestic_robotics`. The code on
-> the `german_open_2026` branch does not follow it yet; the [status board](#home) says what
+> the `german_open_2026` branch does not follow it yet; the [project status](status.md) page says what
 > exists today and what is planned.
 
 ## What we build
